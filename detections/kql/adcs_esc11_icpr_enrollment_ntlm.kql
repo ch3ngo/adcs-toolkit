@@ -1,0 +1,14 @@
+// ESC11: machine certificate issued over ICPR, no web form marker and no CES
+// proxy URI in the request attributes. 4887 on 20348.587 carries no DCOMorRPC,
+// so the transport is inferred from the attribute rendering measured in the
+// lab. Add the CA-side 4624 (type 3, NTLM) to confirm the relay.
+SecurityEvent
+| where EventID == 4887
+| extend Requester = tostring(AdditionalFields.Requester)
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| extend Subject = tostring(AdditionalFields.Subject)
+| where Requester endswith "$"
+| where Attributes has "CertificateTemplate:"
+| where Attributes !has "ccm:" and Attributes !has "ProxyURI:"
+| project TimeGenerated, Computer, Requester, Subject, Attributes
+| order by TimeGenerated desc

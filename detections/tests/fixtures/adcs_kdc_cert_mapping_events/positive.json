@@ -1,0 +1,21 @@
+{
+  "synthetic": false,
+  "rule": "adcs_kdc_cert_mapping_events",
+  "kind": "positive",
+  "captured": "2026-12-03T12:34:00Z",
+  "note": "Real capture on DC01.lab.local from System, KDC event 41 (retest R1 item 16, cell B-1, evidence 24-cell-B-1.txt): the forged CN=administrator certificate, signed with the real CA key, maps to Administrator (AccountSid -500) while its SID extension carries alice's SID (CertificateSid -1103). SID mismatch: refused at every StrongCertificateBindingEnforcement level, and no 4768 in the window. The strongest of the three signals.",
+  "event": {
+    "EventID": 41,
+    "Channel": "System",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Kerberos-Key-Distribution-Center",
+    "Level": "Error",
+    "SerialNumber": "680000001F49B8F5613C7422EB00000000001F",
+    "Issuer": "LAB-CA01-CA",
+    "AccountName": "Administrator",
+    "AccountSid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+    "Thumbprint": "2BC356B24F1BA15152E1B2A4BA817DEA075EFF31",
+    "Subject": "CN=administrator",
+    "CertificateSid": "S-1-5-21-1111111111-2222222222-3333333333-1103"
+  }
+}

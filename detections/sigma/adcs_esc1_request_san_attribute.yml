@@ -1,0 +1,36 @@
+title: AD CS request carrying a requester-supplied SAN attribute
+id: 28b1882a-3e85-45e1-98bb-d5ed2b3b5b5b
+status: experimental
+description: >
+  A certificate request whose Attributes field contains a SAN request
+  attribute (san:upn=, san:dns=, san:email= or an explicit SAN:). This is the
+  request-side shape of ESC1 and ESC6 abuse. It is not proof of abuse: some
+  legitimate templates and third-party clients do send SAN attributes.
+references:
+  - ../../../research/esc1.md
+  - ../../../research/esc6.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4886
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4886
+  san_attribute:
+    Attributes|contains:
+      - 'san:upn='
+      - 'san:dns='
+      - 'san:email='
+      - 'SAN:upn='
+      - 'SAN:dns='
+      - 'SAN:email='
+  condition: selection and san_attribute
+falsepositives:
+  - Web server or appliance enrollment that legitimately supplies a SAN
+  - Templates that require a SAN and are enrolled by a provisioning system
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1649

@@ -1,0 +1,26 @@
+// ESC3 on-behalf-of issuance: a 4887 whose Subject names a different
+// account than the Requester. Measured in retest R1 item 9: the Requester on
+// the on-behalf-of issuance is the agent (LAB\alice), never the target; 4886
+// has no Subject in this build; the Attributes field shows only
+// CertificateTemplate:<name>, so there is no on-behalf-of marker to match.
+// The Subject-versus-Requester comparison is the only discriminator, and it
+// is a field-to-field check, so it lives here rather than in Sigma.
+let knownEnrollmentServices = dynamic(["NDES-Service", "CES-Service"]);  // configurable
+SecurityEvent
+| where EventID == 4887
+| extend Subject = tostring(AdditionalFields.Subject)
+| where isnotempty(Subject)
+// Machine self-enrollment: the machine account requests its own certificate.
+| where SubjectUserName !endswith "$"
+// CES/NDES service accounts legitimately enroll on behalf of others.
+| where SubjectUserName !in~ (knownEnrollmentServices)
+// The comparison: the Subject CN against the requester's account name.
+| extend Requester = tostring(AdditionalFields.Requester)
+| extend SubjectCn = tolower(extract(@"CN=([^,]+)", 1, Subject))
+| extend RequesterAccount = tolower(split(Requester, "\\")[-1])
+| where SubjectCn != RequesterAccount
+| project TimeGenerated, Computer, Requester, Subject,
+          Attributes = tostring(AdditionalFields.Attributes),
+          RequestId = tostring(AdditionalFields.RequestId),
+          Disposition = tostring(AdditionalFields.Disposition)
+| order by TimeGenerated desc

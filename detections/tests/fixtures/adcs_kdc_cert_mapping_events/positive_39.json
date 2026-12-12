@@ -1,0 +1,19 @@
+{
+  "synthetic": false,
+  "rule": "adcs_kdc_cert_mapping_events",
+  "kind": "positive",
+  "captured": "2026-12-03T12:32:15Z",
+  "note": "Real capture on DC01.lab.local from System, KDC event 39 Error (retest R1 item 16, cell A-2, evidence 24-cell-A-2.txt): the c-nosid-bob certificate (User template, UPN SAN, no SID extension) at StrongCertificateBindingEnforcement=2. Weak mapping refused, no 4768 in the window. The same certificate yields 39 Warning with a 4768 while the domain is in compatibility mode.",
+  "event": {
+    "EventID": 39,
+    "Channel": "System",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Kerberos-Key-Distribution-Center",
+    "Level": "Error",
+    "Subject": "CN=bob, CN=Users, DC=lab, DC=local",
+    "Issuer": "LAB-CA01-CA",
+    "Thumbprint": "E6A01434B6744B5853B405AF0BE3C714C3BDC48A",
+    "AccountName": "bob",
+    "SerialNumber": "680000001F49B8F5613C7422EB00000000001F"
+  }
+}

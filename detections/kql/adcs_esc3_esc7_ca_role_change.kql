@@ -1,0 +1,7 @@
+// ESC3/ESC7: CA permissions, audit filter or certificate manager settings changed.
+// 4885 is also the cover-up event: audit disabled before abuse.
+SecurityEvent
+| where EventID in (4882, 4885, 4890)
+| project TimeGenerated, Computer, EventID, Activity, SubjectUserName,
+          AdditionalFields
+| order by TimeGenerated desc

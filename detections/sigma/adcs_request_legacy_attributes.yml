@@ -1,0 +1,40 @@
+title: AD CS request with legacy MS-WCCE request attributes
+id: f8d2b76a-78fa-4659-a946-467f0ae6634f
+status: experimental
+description: >
+  A certificate request carried one of the legacy MS-WCCE request attributes
+  that modern clients do not send: certfile, cdc, rmd, CRLPartitionIndex,
+  CertificateUsage or ValidityPeriod. The new attack-surface work uses these
+  to inject a certificate into the request (certfile) and to influence
+  validity and usage. They are rare enough that any occurrence is worth a
+  look, especially on a CA that has Accept_Request_Attributes enabled.
+references:
+  - ../../../research/new-attack-surface.md
+  - ../../../research/esc15.md
+  - https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wcce/4997da86-5235-4f31-beb5-ade8d069ec56
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4886
+      - 4887
+  legacy_attribute:
+    Attributes|contains:
+      - 'certfile'
+      - 'cdc:'
+      - 'rmd:'
+      - 'CRLPartitionIndex'
+      - 'CertificateUsage'
+      - 'ValidityPeriod'
+  condition: selection and legacy_attribute
+falsepositives:
+  - Legacy enrollment clients or PKI migration tooling
+  - CA-side test harnesses that deliberately send these attributes
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649

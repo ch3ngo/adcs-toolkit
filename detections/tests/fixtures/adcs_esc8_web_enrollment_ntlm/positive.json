@@ -1,0 +1,19 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc8_web_enrollment_ntlm",
+  "kind": "positive",
+  "captured": "2026-12-02T19:12:00Z",
+  "note": "Real 4887 from CA01.lab.local, request 28: the ESC8 relay over HTTP /certsrv issued a DomainController certificate for LAB\\DC01$ after a coerced NTLM authentication. Attributes carry the certsrv form rendering (leading newline, CertificateTemplate, ccm:CA01.lab.local). Evidence: evidence/03-attacks/esc8/events/ca01/ca-events-key.xml.",
+  "event": {
+    "EventID": 4887,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "28",
+    "Requester": "LAB\\DC01$",
+    "Attributes": "\nCertificateTemplate:DomainController\nccm:CA01.lab.local",
+    "Disposition": "3",
+    "SubjectKeyIdentifier": "24 1e 69 d5 75 bf 85 51 70 bb a4 ed 3d 98 4e d1 f1 4f 6b 05",
+    "Subject": "CN=DC01.lab.local"
+  }
+}

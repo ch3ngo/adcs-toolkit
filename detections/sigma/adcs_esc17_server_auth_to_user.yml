@@ -1,0 +1,47 @@
+title: AD CS server authentication certificate requested with a supplied DNS SAN
+id: cd663595-9a84-4e2c-a035-5e1bd68fd4dc
+status: experimental
+description: >
+  A non-machine principal requested a certificate with an enrollee-supplied DNS
+  SAN. ESC17 is a Server Authentication template that allows the enrollee to
+  supply the subject, so the request shape (user requester plus a self-supplied
+  DNS name) is what can be matched at 4886/4887; those events do not carry the
+  template EKU, so this is a building block, not a complete ESC17 rule. Confirm
+  the Server Authentication EKU and the issued SAN against the certificate
+  inventory in the KQL. The lab template is ESC17-Web (WebServer duplicated,
+  Server Authentication kept, "Supply in the request" enabled), which issues
+  with SAN dns=wsus.lab.local.
+references:
+  - ../../../research/esc17plus.md
+  - ../../../research/esc1.md
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4886
+      - 4887
+  supplied_dns_san:
+    Attributes|contains: 'SAN:dns='
+  filter_machine:
+    Requester|endswith: '$'
+  # Narrower variant for estates that want a template allowlist instead of the
+  # request shape. The lab example is ESC17-Web; WebServer, ServerAuthentication
+  # and Computer are the common production names:
+  #   server_template:
+  #     Attributes|contains:
+  #       - 'CertificateTemplate:ESC17-Web'
+  #       - 'CertificateTemplate:WebServer'
+  #       - 'CertificateTemplate:ServerAuthentication'
+  condition: selection and supplied_dns_san and not filter_machine
+falsepositives:
+  - Helpdesk or automation accounts that legitimately enroll templates with a
+    supplied DNS SAN for internal services
+  - Web servers enrolled by an operator using a user account
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1649

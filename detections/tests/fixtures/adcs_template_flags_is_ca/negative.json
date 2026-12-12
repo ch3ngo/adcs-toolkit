@@ -1,0 +1,29 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_template_flags_is_ca",
+    "kind":  "negative",
+    "captured":  "2026-12-03T07:10:43.4761362Z",
+    "note":  "Captured on DC01.lab.local from Security, record 18182.",
+    "event":  {
+                  "EventID":  5136,
+                  "Channel":  "Security",
+                  "Computer":  "DC01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  18182,
+                  "OpCorrelationID":  "{3f29414b-cfcb-47d3-920b-6fecca8e5ac7}",
+                  "AppCorrelationID":  "-",
+                  "SubjectUserSid":  "S-1-5-21-1111111111-2222222222-3333333333-1103",
+                  "SubjectUserName":  "alice",
+                  "SubjectDomainName":  "LAB",
+                  "SubjectLogonId":  "0x1b81ca",
+                  "DSName":  "lab.local",
+                  "DSType":  "%%14676",
+                  "ObjectDN":  "CN=ESC4-Writable,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+                  "ObjectGUID":  "{00000000-0000-0000-0000-000000000002}",
+                  "ObjectClass":  "pKICertificateTemplate",
+                  "AttributeLDAPDisplayName":  "flags",
+                  "AttributeSyntaxOID":  "2.5.5.9",
+                  "AttributeValue":  "0",
+                  "OperationType":  "%%14674"
+              }
+}

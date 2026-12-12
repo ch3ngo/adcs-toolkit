@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bh-adcs-graph"
+version = "0.1.0"
+description = "BloodHound OpenGraph edges for the AD CS attack classes BloodHound does not model (ESC2, ESC5, ESC17 and CA-side configuration)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4"]
+
+[project.scripts]
+bh-adcs-graph = "bh_adcs_graph.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bh_adcs_graph*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

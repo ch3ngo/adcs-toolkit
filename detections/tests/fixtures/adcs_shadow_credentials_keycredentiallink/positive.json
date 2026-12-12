@@ -1,0 +1,29 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_shadow_credentials_keycredentiallink",
+    "kind":  "positive",
+    "captured":  "2026-12-03T04:26:30.2499643Z",
+    "note":  "Captured on DC01.lab.local from Security, record 17454.",
+    "event":  {
+                  "EventID":  5136,
+                  "Channel":  "Security",
+                  "Computer":  "DC01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  17454,
+                  "OpCorrelationID":  "{00000000-0000-0000-0000-000000000011}",
+                  "AppCorrelationID":  "-",
+                  "SubjectUserSid":  "S-1-5-21-1111111111-2222222222-3333333333-1103",
+                  "SubjectUserName":  "alice",
+                  "SubjectDomainName":  "LAB",
+                  "SubjectLogonId":  "0xddb89",
+                  "DSName":  "lab.local",
+                  "DSType":  "%%14676",
+                  "ObjectDN":  "CN=bob,CN=Users,DC=lab,DC=local",
+                  "ObjectGUID":  "{00000000-0000-0000-0000-000000000001}",
+                  "ObjectClass":  "user",
+                  "AttributeLDAPDisplayName":  "msDS-KeyCredentialLink",
+                  "AttributeSyntaxOID":  "2.5.5.7",
+                  "AttributeValue":  "B:806:%%14672:CN=bob,CN=Users,DC=lab,DC=local",
+                  "OperationType":  "%%14674"
+              }
+}

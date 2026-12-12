@@ -1,0 +1,13 @@
+// AD CS NTAuth local store modified on a DC (4657 on the KDC's live store).
+// The store is HKLM\SOFTWARE\Microsoft\EnterpriseCertificates\NTAuth\Certificates;
+// with the Certificate Services Client auto-enrollment policy on the DCs, an
+// AD write to CN=NTAuthCertificates is synced here by the computer account.
+SecurityEvent
+| where EventID == 4657
+| where ObjectName has @'\REGISTRY\MACHINE\SOFTWARE\Microsoft\EnterpriseCertificates\NTAuth\Certificates'
+| extend OperationType = tostring(AdditionalFields.OperationType),
+         ObjectValueName = tostring(AdditionalFields.ObjectValueName),
+         ProcessName = tostring(AdditionalFields.ProcessName)
+| project TimeGenerated, Computer, SubjectUserName, ObjectName, ObjectValueName,
+          OperationType, ProcessName
+| order by TimeGenerated desc

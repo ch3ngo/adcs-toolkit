@@ -1,0 +1,23 @@
+// ESC17: a user principal requested a certificate with a supplied DNS SAN.
+// 4886/4887 do not carry the template EKU, so the template list is only a
+// narrowing option; the generic signal is the request shape. Confirm the
+// Server Authentication EKU and the SAN on the issued certificate, which is the
+// only place both facts exist. Lab template: ESC17-Web, issued SAN
+// dns=wsus.lab.local.
+let requests = SecurityEvent
+| where EventID in (4886, 4887)
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| extend Requester  = tostring(AdditionalFields.Requester)
+| where Requester !endswith "$"
+| where Attributes has "SAN:dns="
+| project TimeGenerated, Computer, EventID, Requester,
+          Subject = tostring(AdditionalFields.Subject), Attributes;
+// Optional narrowing to the estate's server authentication templates. Keep it
+// off unless the estate's template names are known, because a rename or a
+// localised template silently drops the detection. The lab example is
+// ESC17-Web; WebServer, ServerAuthentication and Computer are the common
+// production names:
+//   | where Attributes has_any (dynamic(["ESC17-Web", "WebServer",
+//       "ServerAuthentication", "Computer"]))
+requests
+| order by TimeGenerated desc

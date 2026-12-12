@@ -1,0 +1,11 @@
+// ESC2: Any Purpose EKU present in a loaded or updated template.
+// 4898/4899 are gated by EDITF_AUDITCERTTEMPLATELOAD and are not real time.
+SecurityEvent
+| where EventID in (4898, 4899)
+| extend TemplateContent = tostring(AdditionalFields.TemplateContent)
+| extend NewTemplateContent = tostring(AdditionalFields.NewTemplateContent)
+| where TemplateContent has "2.5.29.37.0" or NewTemplateContent has "2.5.29.37.0"
+| project TimeGenerated, Computer, EventID,
+          TemplateName = tostring(AdditionalFields.TemplateName),
+          TemplateContent, NewTemplateContent
+| order by TimeGenerated desc

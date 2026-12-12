@@ -1,0 +1,18 @@
+// ESC16: DisableExtensionList changed and the new value carries the SID
+// security extension OID, so the CA stops emitting it.
+// Needs Registry auditing plus a SACL on the PolicyModules key.
+SecurityEvent
+| where EventID == 4657
+| extend ObjectName = tostring(AdditionalFields.ObjectName)
+| extend ObjectValueName = tostring(AdditionalFields.ObjectValueName)
+| extend OldValue = tostring(AdditionalFields.OldValue)
+| extend NewValue = tostring(AdditionalFields.NewValue)
+| where ObjectValueName == "DisableExtensionList"
+| where ObjectName has @"\Services\CertSvc\Configuration\"
+| extend AddsSidExtension = NewValue has "1.3.6.1.4.1.311.25.2"
+| extend RemovesSidExtension = OldValue has "1.3.6.1.4.1.311.25.2" and not(AddsSidExtension)
+// ESC16 is the addition; the removal is the fix and is only kept as context.
+| where AddsSidExtension
+| project TimeGenerated, Computer, SubjectUserName, ObjectName,
+          OldValue, NewValue
+| order by TimeGenerated desc

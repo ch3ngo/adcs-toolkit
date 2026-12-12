@@ -1,0 +1,41 @@
+title: AD CS authentication with a certificate that has no CA request context
+id: 51c0788d-31f6-48c8-8b17-5297904f9b48
+status: experimental
+description: >
+  A TGT was requested with PKINIT certificate information (4768). This is a
+  correlation seed, not a standalone detection: every legitimate smartcard or
+  certificate logon produces it. The golden certificate signal is the absence
+  of a matching row in the CA issuance inventory, which Sigma cannot evaluate.
+  The KQL companion anti-joins on the certificate thumbprint plus issuer, not
+  on the serial alone: a `certipy forge -template` reuses the serial and the
+  key of the certificate it clones, so a serial-only reconcile misses it
+  (retest R1 item 46). The serial join is kept there as a second signal, for a
+  serial the CA never issued at all.
+references:
+  - ../../../research/golden-certificate.md
+  - ../../../research/esc1.md
+  - ../../../results/retest-r1.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4768
+  certificate_information:
+    # Real 4768 field names (measured, evidence/03-attacks/esc1/events and
+    # evidence/04-hypotheses/h2/events/auth-4768.csv). The earlier draft used
+    # CertificateSerialNumber, which the event does not carry.
+    CertSerialNumber|exists: true
+    CertThumbprint|exists: true
+    CertIssuerName|exists: true
+  condition: selection and certificate_information
+falsepositives:
+  - Every legitimate PKINIT logon, which is why this must be baselined
+  - Smartcard and Windows Hello for Business authentication
+level: low
+tags:
+  - attack.credential-access
+  - attack.t1649

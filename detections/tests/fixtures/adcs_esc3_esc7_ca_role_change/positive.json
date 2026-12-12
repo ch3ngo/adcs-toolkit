@@ -1,0 +1,20 @@
+{
+    "synthetic": false,
+    "rule": "adcs_esc3_esc7_ca_role_change",
+    "kind": "positive",
+    "captured": "2026-12-02T16:52:34.7986369Z",
+    "note": "Real capture on CA01.lab.local, record 11241: alice added herself as Certificate Manager through certipy ca -add-officer (ManageCA). 4882 fired and names alice; 4890 did not fire on this build.",
+    "event": {
+        "EventID": 4882,
+        "Channel": "Security",
+        "Computer": "CA01.lab.local",
+        "Provider": "Microsoft-Windows-Security-Auditing",
+        "RecordId": 11241,
+        "TimeCreated": "2026-12-02T16:52:34.7986369Z",
+        "SecuritySettings": "\nAllow(0x00000003)\tLAB\\alice\n\tCA Administrator\n\tCertificate Manager\nAllow(0x00000001)\tBUILTIN\\Administrators\n\tCA Administrator\nAllow(0x00000002)\tBUILTIN\\Administrators\n\tCertificate Manager\nAllow(0x00000001)\tLAB\\Domain Admins\n\tCA Administrator\nAllow(0x00000002)\tLAB\\Domain Admins\n\tCertificate Manager\nAllow(0x00000001)\tLAB\\Enterprise Admins\n\tCA Administrator\nAllow(0x00000002)\tLAB\\Enterprise Admins\n\tCertificate Manager\nAllow(0x00000200)\tNT AUTHORITY\\Authenticated Users\n\tEnroll\n",
+        "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+        "SubjectUserName": "alice",
+        "SubjectDomainName": "LAB",
+        "SubjectLogonId": "0x938fa"
+    }
+}

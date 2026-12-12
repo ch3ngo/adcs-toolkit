@@ -1,0 +1,36 @@
+title: altSecurityIdentities modified on an account
+id: 13821cda-269c-495d-b225-fd7fdea7294d
+status: experimental
+description: >
+  altSecurityIdentities was written on a user or computer object (5136).
+  ESC14 uses this attribute to bind an attacker-controlled certificate to a
+  target account, including weak mappings (issuer plus subject only) that
+  survive certificate renewal. Requires Directory Service Changes auditing.
+references:
+  - ../../../research/esc14.md
+  - ../../../research/pkinit-schannel-auth.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5136
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    AttributeLDAPDisplayName: 'altSecurityIdentities'
+    # The value-added half. %%14674 is Value Added and %%14675 is Value
+    # Deleted, measured on DC01 (retest R1 item 38, records 17375/17378);
+    # %%14676 is the DSType value, not an operation type. A single-value
+    # replace logs the delete (%%14675) plus the add (%%14674); the add is
+    # the attack half for this attribute.
+    OperationType: '%%14674'
+  condition: selection
+falsepositives:
+  - Planned certificate-to-account mapping by the PKI or identity team
+  - Migration tooling that rebuilds explicit certificate mappings
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649
+  - attack.t1098

@@ -1,0 +1,26 @@
+{
+  "synthetic": false,
+  "rule": "adcs_template_flags_is_ca",
+  "kind": "positive",
+  "captured": "11/12/2026",
+  "note": "Real 5136 from DC01 RecordId 19036: pKIKeyUsage value-deleted event on H1-Flags80 template (the write of 86 00 keyCertSign produces a delete of the old value). AttributeValue is %%14672 (binary data, not decodable in event text). AttributeSyntaxOID is 2.5.5.10 (Octet String), not 2.5.5.5 as the synthetic version assumed. The Sigma rule alerts on any pKIKeyUsage write; the KQL companion decodes the actual bytes.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+    "SubjectUserName": "Administrator",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x408dd",
+    "DSName": "lab.local",
+    "DSType": "%%14676",
+    "ObjectDN": "CN=H1-Flags80,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "ObjectGUID": "{00000000-0000-0000-0000-000000000004}",
+    "ObjectClass": "pKICertificateTemplate",
+    "AttributeLDAPDisplayName": "pKIKeyUsage",
+    "AttributeSyntaxOID": "2.5.5.10",
+    "AttributeValue": "%%14672",
+    "OperationType": "%%14674"
+  }
+}

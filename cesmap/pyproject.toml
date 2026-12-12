@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cesmap"
+version = "0.1.0"
+description = "CEP/CES enumerator, MS-XCEP client, MS-WSTEP enroller and ntlmrelayx plugin (T9 / H15)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+live = ["impacket>=0.11", "ldap3>=2.9", "cryptography>=41", "requests>=2.28", "lxml>=4.9"]
+dev = ["pytest>=8", "impacket>=0.11", "ldap3>=2.9", "cryptography>=41", "requests>=2.28", "lxml>=4.9"]
+
+[project.scripts]
+cesmap = "cesmap.cli:main"
+cesrelay = "cesmap.relay.cesrelay:main"
+
+[tool.setuptools.packages.find]
+include = ["cesmap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

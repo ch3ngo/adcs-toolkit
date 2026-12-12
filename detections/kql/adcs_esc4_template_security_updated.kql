@@ -1,0 +1,8 @@
+// ESC4 CA-side view: template security descriptor replaced (4900).
+// Not real time: the CA emits it on the next template load and loses it on restart.
+SecurityEvent
+| where EventID == 4900
+| project TimeGenerated, Computer,
+          TemplateName = tostring(AdditionalFields.TemplateName),
+          Activity, SubjectUserName
+| order by TimeGenerated desc

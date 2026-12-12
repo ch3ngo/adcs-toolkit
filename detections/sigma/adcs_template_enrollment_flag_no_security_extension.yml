@@ -1,0 +1,37 @@
+title: AD CS template enrollment flag modified
+id: 83da318b-279d-4168-8a50-11f26c98245d
+status: experimental
+description: >
+  msPKI-Enrollment-Flag changed on a template. The flags of interest are
+  0x80000 (CT_FLAG_NO_SECURITY_EXTENSION, which removes the SID extension and
+  reopens the Certifried primitive on a patched CA) and 0x1
+  (CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT, the ESC1 flag). Any change to this
+  attribute is a legitimate review target; the KQL companion decodes which
+  bit was added by comparing the new value.
+references:
+  - ../../../research/certifried.md
+  - ../../../research/esc1.md
+  - ../../../research/esc4.md
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    ObjectClass: 'pKICertificateTemplate'
+    AttributeLDAPDisplayName: 'msPKI-Enrollment-Flag'
+    # %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38).
+    OperationType: '%%14674'
+  filter_unchanged:
+    AttributeValue: 0
+  condition: selection and not filter_unchanged
+falsepositives:
+  - Planned template changes such as enabling manager approval
+  - Template creation and cloning
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1649
+  - attack.t1098

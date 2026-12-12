@@ -1,0 +1,53 @@
+title: AD CS template flags or key usage changed (IS_CA / IS_CROSS_CA / keyCertSign)
+id: 8d189a7f-6718-4ab7-92ba-c424fd9d8bab
+status: experimental
+description: >
+  A security-sensitive attribute changed on a pKICertificateTemplate object:
+  flags, or pKIKeyUsage. H1 (results/h1.md) needs both writes. 0x80
+  (CT_FLAG_IS_CA) or 0x800 (CT_FLAG_IS_CROSS_CA) in flags makes the Enterprise
+  CA issue a CA:TRUE certificate from an ordinary enrollable template, and the
+  pKIKeyUsage write to 86 00 (digitalSignature + keyCertSign + cRLSign) makes
+  that certificate a usable signing CA. H2 uses flags 0x1000
+  (CT_FLAG_DONOTPERSISTINDB) to keep the issued certificate out of the CA
+  database. Any flags change is worth review because no standard tooling reads
+  the attribute; the rule matches any new flags value except a reset to 0. For
+  pKIKeyUsage the dangerous value sets keyCertSign, bit 0x04 of the first byte
+  (86 00 in the H1 write). Sigma cannot test bits, so this rule alerts on any
+  pKIKeyUsage write to a template and the KQL companion
+  (adcs_template_flags_is_ca.kql) decodes the byte and reports keyCertSign;
+  filter the KQL result on AddsCertSign for the exact write. Treat any hit as
+  review-worthy: a benign pKIKeyUsage write on a live template is rare.
+references:
+  - ../../../research/new-attack-surface.md
+  - ../../../research/esc4.md
+  - ../../../results/h1.md
+  - https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-crtd/6cc7eb79-3e84-477a-b398-b0ff2b68a6c0
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    ObjectClass: 'pKICertificateTemplate'
+    AttributeLDAPDisplayName: 'flags'
+    # %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38);
+    # a flags replace logs both halves, the add carries the new value.
+    OperationType: '%%14674'
+  filter_reset:
+    AttributeValue: 0
+  selection_keyusage:
+    EventID: 5136
+    ObjectClass: 'pKICertificateTemplate'
+    AttributeLDAPDisplayName: 'pKIKeyUsage'
+    OperationType: '%%14674'
+  condition: (selection and not filter_reset) or selection_keyusage
+falsepositives:
+  - Template creation, which writes the initial flags and pKIKeyUsage values
+  - Planned template maintenance by the PKI team
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649
+  - attack.t1098

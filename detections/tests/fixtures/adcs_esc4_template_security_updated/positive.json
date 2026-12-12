@@ -1,0 +1,24 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc4_template_security_updated",
+    "kind":  "positive",
+    "captured":  "2026-12-02T04:26:44.9847439Z",
+    "note":  "Captured on CA01.lab.local from Security, record 11575.",
+    "event":  {
+                  "EventID":  4900,
+                  "Channel":  "Security",
+                  "Computer":  "CA01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  11575,
+                  "TemplateInternalName":  "ESC4-Writable",
+                  "TemplateVersion":  "200.1",
+                  "TemplateSchemaVersion":  "2",
+                  "TemplateOID":  "1.3.6.1.4.1.311.21.8.1934178.7574290.2703770.4099705.8100017.194.1.104",
+                  "TemplateDSObjectFQDN":  "CN=ESC4-Writable,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+                  "DCDNSName":  "DC01.lab.local",
+                  "NewTemplateContent":  "\nflags = 0x1023a (66106)\n  CT_FLAG_ADD_EMAIL -- 0x2\n  CT_FLAG_PUBLISH_TO_DS -- 0x8\n  CT_FLAG_EXPORTABLE_KEY -- 0x10 (16)\n  CT_FLAG_AUTO_ENROLLMENT -- 0x20 (32)\n  CT_FLAG_ADD_TEMPLATE_NAME -- 0x200 (512)\n  CT_FLAG_IS_DEFAULT -- 0x10000 (65536)\n\nmsPKI-Certificate-Name-Flag = 0xa6000001 (2785017857)\n  CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT -- 0x1\n  CT_FLAG_SUBJECT_ALT_REQUIRE_UPN -- 0x2000000 (33554432)\n  CT_FLAG_SUBJECT_ALT_REQUIRE_EMAIL -- 0x4000000 (67108864)\n  CT_FLAG_SUBJECT_REQUIRE_EMAIL -- 0x20000000 (536870912)\n  CT_FLAG_SUBJECT_REQUIRE_DIRECTORY_PATH -- 0x80000000 (2147483648)\n\nmsPKI-Enrollment-Flag = 0x2 (2)\n  CT_FLAG_PEND_ALL_REQUESTS -- 0x2\n\npKIDefaultKeySpec = 1\n\npKIKeyUsage = a0\n\npKICriticalExtensions =\n  2.5.29.15 Key Usage\n",
+                  "NewSecurityDescriptor":  "O:S-1-5-21-1111111111-2222222222-3333333333-519G:S-1-5-21-1111111111-2222222222-3333333333-519D:AI(OA;;CR;0e10c968-78fb-11d2-90d4-00c04f79dc55;;DU)(A;;LCRPLORC;;;DU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;DA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-21-1111111111-2222222222-3333333333-1103)(A;;LCRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;CIID;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-21-1111111111-2222222222-3333333333-519)(A;CIID;CCLCSWRPWPLOCRSDRCWDWO;;;DA)\n\nAllow\tLAB\\Domain Users\n\tEnroll\nAllow(0x00020094)\tLAB\\Domain Users\n\tRead\nAllow(0x000f01ff)\tLAB\\Domain Admins\n\tFull Control\nAllow(0x000f01ff)\tLAB\\alice\n\tFull Control\nAllow(0x00020094)\tNT AUTHORITY\\Authenticated Users\n\tRead\nAllow(0x000f01ff)\tNT AUTHORITY\\SYSTEM\n\tFull Control\nAllow(0x000f01ff)\tLAB\\Enterprise Admins\n\tFull Control\nAllow(0x000f01bd)\tLAB\\Domain Admins\n\tFull Control\n",
+                  "OldTemplateContent":  "\nflags = 0x10238 (66104)\n  CT_FLAG_PUBLISH_TO_DS -- 0x8\n  CT_FLAG_EXPORTABLE_KEY -- 0x10 (16)\n  CT_FLAG_AUTO_ENROLLMENT -- 0x20 (32)\n  CT_FLAG_ADD_TEMPLATE_NAME -- 0x200 (512)\n  CT_FLAG_IS_DEFAULT -- 0x10000 (65536)\n\nmsPKI-Certificate-Name-Flag = 0x1 (1)\n  CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT -- 0x1\n\nmsPKI-Enrollment-Flag = 0x0 (0)\n\npKIDefaultKeySpec = 2\n\npKIKeyUsage = 86\n\npKICriticalExtensions =\n  2.5.29.19 Basic Constraints\n  2.5.29.15 Key Usage\n",
+                  "OldSecurityDescriptor":  "O:S-1-5-21-1111111111-2222222222-3333333333-519G:S-1-5-21-1111111111-2222222222-3333333333-519D:PAI(A;;LCRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;AU)\n\nAllow(0x00020094)\tNT AUTHORITY\\Authenticated Users\n\tRead\nAllow(0x000f01ff)\tNT AUTHORITY\\Authenticated Users\n\tFull Control\n"
+              }
+}

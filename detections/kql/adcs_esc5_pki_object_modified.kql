@@ -1,0 +1,8 @@
+// ESC5: writes to the PKI trust objects (NTAuthCertificates, published templates).
+SecurityEvent
+| where EventID == 5136
+| where (ObjectDN has "CN=NTAuthCertificates" and AttributeLDAPDisplayName == "cACertificate")
+     or (ObjectDN has "CN=Enrollment Services" and AttributeLDAPDisplayName == "certificateTemplates")
+| project TimeGenerated, Computer, SubjectAccount, ObjectDN,
+          AttributeLDAPDisplayName, AttributeValue, OperationType
+| order by TimeGenerated desc

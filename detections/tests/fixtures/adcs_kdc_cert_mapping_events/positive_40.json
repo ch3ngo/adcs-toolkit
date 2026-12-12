@@ -1,0 +1,21 @@
+{
+  "synthetic": false,
+  "rule": "adcs_kdc_cert_mapping_events",
+  "kind": "positive",
+  "captured": "2026-12-03T12:32:55Z",
+  "note": "Real capture on DC01.lab.local from System, KDC event 40 (retest R1 item 16, cell D-1, evidence 24-cell-D-1.txt): the c-predate certificate (ESC1-SAN, UPN r1late@lab.local) at StrongCertificateBindingEnforcement=1. The compatibility-mode 'certificate predates the account' refusal: AccountCreationTime is 11474 s (191 min) after IssuanceTime. Never written at enforcement level 2, where the same certificate yields 39 Error.",
+  "event": {
+    "EventID": 40,
+    "Channel": "System",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Kerberos-Key-Distribution-Center",
+    "Level": "Error",
+    "SerialNumber": "680000001E7513904ED51E5EC300000000001E",
+    "Issuer": "LAB-CA01-CA",
+    "AccountName": "r1late",
+    "IssuanceTime": "134407731950000000",
+    "Thumbprint": "6A31C1BD0DA0E17C510E3751DF79E4331AECF288",
+    "AccountCreationTime": "134407846690000000",
+    "Subject": "CN=Alice"
+  }
+}

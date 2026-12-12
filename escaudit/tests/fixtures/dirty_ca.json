@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "tool": "escaudit",
+  "tool_version": "0.1.0",
+  "kind": "collection",
+  "collected_at": "2026-11-30T13:00:00Z",
+  "domain": "lab.local",
+  "forest": "lab.local",
+  "configuration_nc": "CN=Configuration,DC=lab,DC=local",
+  "collection": {
+    "ldap": {
+      "status": "ok",
+      "dc": "10.0.0.10",
+      "counts": {
+        "templates": 3,
+        "cas": 1,
+        "containers": 7,
+        "oid_objects": 0,
+        "kra_objects": 0
+      }
+    },
+    "ca_registry": {
+      "status": "ok",
+      "host": "CA01.lab.local",
+      "source": "rrp"
+    }
+  },
+  "low_priv_principals": [],
+  "templates": [
+    {
+      "name": "ESC4-Template",
+      "dn": "CN=ESC4-Template,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+      "display_name": "ESC4 Template",
+      "revision": 3,
+      "schema_version": 4,
+      "flags": 4224,
+      "enrollment_flags": 0,
+      "name_flags": 1,
+      "private_key_flags": 0,
+      "ra_signature": 0,
+      "eku": [
+        "1.3.6.1.5.5.7.3.2"
+      ],
+      "application_policies": [
+        "1.3.6.1.5.5.7.3.2"
+      ],
+      "ra_application_policies": [],
+      "certificate_policy": [],
+      "critical_extensions": [
+        "2.5.29.15"
+      ],
+      "published_on": [
+        "LAB-CA01-CA"
+      ],
+      "security_descriptor": "O:S-1-5-21-1111111111-2222222222-3333333333-512G:S-1-5-21-1111111111-2222222222-3333333333-513D:(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-513)",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Users",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "dn": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+      "display_name": "User",
+      "revision": 8,
+      "schema_version": 2,
+      "flags": 0,
+      "enrollment_flags": 0,
+      "name_flags": 33554432,
+      "private_key_flags": 0,
+      "ra_signature": 0,
+      "eku": [
+        "1.3.6.1.5.5.7.3.2",
+        "1.3.6.1.4.1.311.20.2.2"
+      ],
+      "application_policies": [
+        "1.3.6.1.5.5.7.3.2",
+        "1.3.6.1.4.1.311.20.2.2"
+      ],
+      "ra_application_policies": [],
+      "certificate_policy": [],
+      "critical_extensions": [
+        "2.5.29.15"
+      ],
+      "published_on": [
+        "LAB-CA01-CA"
+      ],
+      "security_descriptor": "O:S-1-5-21-1111111111-2222222222-3333333333-512G:S-1-5-21-1111111111-2222222222-3333333333-513D:(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-512)(OA;;CR;0e10c968-78fb-11d2-90d4-00c04f79dc55;;S-1-5-21-1111111111-2222222222-3333333333-513)",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        },
+        {
+          "type": "allow",
+          "trustee": "Domain Users",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+          "mask": 256,
+          "object_type": "0e10c968-78fb-11d2-90d4-00c04f79dc55"
+        }
+      ]
+    },
+    {
+      "name": "WebServer",
+      "dn": "CN=WebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+      "display_name": "Web Server",
+      "revision": 6,
+      "schema_version": 2,
+      "flags": 0,
+      "enrollment_flags": 0,
+      "name_flags": 0,
+      "private_key_flags": 0,
+      "ra_signature": 0,
+      "eku": [
+        "1.3.6.1.5.5.7.3.1"
+      ],
+      "application_policies": [
+        "1.3.6.1.5.5.7.3.1"
+      ],
+      "ra_application_policies": [],
+      "certificate_policy": [],
+      "critical_extensions": [
+        "2.5.29.15"
+      ],
+      "published_on": [
+        "LAB-CA01-CA"
+      ],
+      "security_descriptor": "O:S-1-5-21-1111111111-2222222222-3333333333-512G:S-1-5-21-1111111111-2222222222-3333333333-513D:(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-512)(OA;;CR;0e10c968-78fb-11d2-90d4-00c04f79dc55;;S-1-5-21-1111111111-2222222222-3333333333-515)",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        },
+        {
+          "type": "allow",
+          "trustee": "Domain Computers",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-515",
+          "mask": 256,
+          "object_type": "0e10c968-78fb-11d2-90d4-00c04f79dc55"
+        }
+      ]
+    }
+  ],
+  "cas": [
+    {
+      "name": "LAB-CA01-CA",
+      "dn": "CN=LAB-CA01-CA,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+      "dns_host_name": "CA01.lab.local",
+      "certificate_templates": [
+        "ESC4-Template",
+        "User",
+        "WebServer"
+      ],
+      "ca_certificate": {
+        "present": true,
+        "subject": "CN=LAB-CA01-CA,DC=lab,DC=local",
+        "issuer": "CN=LAB-CA01-CA,DC=lab,DC=local",
+        "not_after": "2036-11-27T00:00:00Z",
+        "basic_constraints_ca": true,
+        "path_length": 0
+      },
+      "security_descriptor": "O:S-1-5-21-1111111111-2222222222-3333333333-512G:S-1-5-21-1111111111-2222222222-3333333333-512D:(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-512)(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-519)(A;;0x00020000;;;S-1-5-11)",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        },
+        {
+          "type": "allow",
+          "trustee": "Authenticated Users",
+          "trustee_sid": "S-1-5-11",
+          "mask": 131072,
+          "object_type": null
+        }
+      ],
+      "config": {
+        "source": "rrp",
+        "edit_flags": 294912,
+        "interface_flags": 512,
+        "audit_filter": 127,
+        "crl_flags": 6,
+        "disable_extension_list_policy": [
+          "1.3.6.1.4.1.311.25.2"
+        ],
+        "disable_extension_list_module": [],
+        "security": "O:S-1-5-21-1111111111-2222222222-3333333333-512G:S-1-5-21-1111111111-2222222222-3333333333-512D:(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-512)(A;;GA;;;S-1-5-21-1111111111-2222222222-3333333333-519)(A;;0x00020000;;;S-1-5-11)"
+      }
+    }
+  ],
+  "enrollment_services": [
+    {
+      "name": "LAB-CA01-CA",
+      "dns_host_name": "CA01.lab.local",
+      "certificate_templates": [
+        "ESC4-Template",
+        "User",
+        "WebServer"
+      ],
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    }
+  ],
+  "containers": [
+    {
+      "name": "Certificate Templates",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        },
+        {
+          "type": "allow",
+          "trustee": "Authenticated Users",
+          "trustee_sid": "S-1-5-11",
+          "mask": 131072,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "NTAuthCertificates",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 196608,
+          "object_type": null
+        },
+        {
+          "type": "allow",
+          "trustee": "Authenticated Users",
+          "trustee_sid": "S-1-5-11",
+          "mask": 131072,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "OID",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "KRA",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "Enrollment Services",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "AIA",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    },
+    {
+      "name": "CDP",
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 268435456,
+          "object_type": null
+        }
+      ]
+    }
+  ],
+  "oid_objects": [],
+  "kra_objects": [],
+  "ntauth": [
+    {
+      "name": "NTAuthCertificates",
+      "dn": "CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+      "certificate_count": 1,
+      "aces": [
+        {
+          "type": "allow",
+          "trustee": "Domain Admins",
+          "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "mask": 196608,
+          "object_type": null
+        }
+      ]
+    }
+  ],
+  "dc_config": {}
+}

@@ -1,0 +1,40 @@
+// Template flags or key usage changed, with the dangerous bits decoded.
+// 0x80 CT_FLAG_IS_CA, 0x800 CT_FLAG_IS_CROSS_CA, 0x1000 CT_FLAG_DONOTPERSISTINDB.
+// keyCertSign is bit 0x04 of the first KeyUsage byte (86 00 in the H1 write).
+let flagWrites = SecurityEvent
+| where EventID == 5136
+| where ObjectClass has "pKICertificateTemplate"
+| where AttributeLDAPDisplayName == "flags"
+// %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38);
+// the add half carries the new flags value.
+| where OperationType == "%%14674"
+| extend NewFlags = toint(AttributeValue)
+| where NewFlags != 0
+| extend IsCA = binary_and(NewFlags, 128) != 0
+| extend IsCrossCA = binary_and(NewFlags, 2048) != 0
+| extend DoNotPersistInDB = binary_and(NewFlags, 4096) != 0
+| extend Vector = "flags"
+| extend Decoded = strcat("IS_CA=", IsCA, " IS_CROSS_CA=", IsCrossCA,
+                          " DONOTPERSISTINDB=", DoNotPersistInDB)
+| project TimeGenerated, Computer, SubjectUserName, ObjectDN, Vector,
+          AttributeValue, Decoded;
+// 5136 renders a binary attribute as hex bytes ("86 00"), which is the format
+// 4898 uses for the same value (pKIKeyUsage = a0). A decimal rendering
+// ("160, 0", the certutil/adsi form) is not parsed here; if the lab shows that
+// form, convert the pair before the binary_and.
+let keyUsageWrites = SecurityEvent
+| where EventID == 5136
+| where ObjectClass has "pKICertificateTemplate"
+| where AttributeLDAPDisplayName == "pKIKeyUsage"
+// The value-added half only, as in the Sigma rule (retest R1 item 38).
+| where OperationType == "%%14674"
+| extend RawValue = tostring(AttributeValue)
+| extend FirstByteHex = extract(@"([0-9a-fA-F]{2})", 1, RawValue)
+| extend FirstByte = toint(strcat("0x", FirstByteHex))
+| extend AddsCertSign = binary_and(FirstByte, 4) != 0
+| extend Vector = "pkiKeyUsage"
+| extend Decoded = strcat("keyCertSign=", AddsCertSign)
+| project TimeGenerated, Computer, SubjectUserName, ObjectDN, Vector,
+          AttributeValue, Decoded;
+union flagWrites, keyUsageWrites
+| order by TimeGenerated desc

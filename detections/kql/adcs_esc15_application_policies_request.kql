@@ -1,0 +1,11 @@
+// ESC15: Application Policies extension referenced in a request.
+// Pipeline dependent: only collectors that render the raw request attributes
+// will show the OID. Pair with the issued-certificate inventory check.
+SecurityEvent
+| where EventID == 4886
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| where Attributes has_any ("1.3.6.1.4.1.311.21.10", "ApplicationPolicies", "Application Policies")
+| project TimeGenerated, Computer,
+          Requester = tostring(AdditionalFields.Requester),
+          Attributes
+| order by TimeGenerated desc

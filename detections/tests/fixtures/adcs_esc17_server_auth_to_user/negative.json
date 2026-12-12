@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc17_server_auth_to_user",
+  "kind": "negative",
+  "captured": null,
+  "note": "User requesting the WebServer template, against the legitimate machine enrollment.",
+  "event": {
+    "EventID": 4886,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "54",
+    "Requester": "SRV01$",
+    "Subject": "CN=SRV01",
+    "Attributes": "CertificateTemplate:WebServer\n"
+  }
+}

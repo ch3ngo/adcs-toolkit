@@ -1,0 +1,10 @@
+// Legacy MS-WCCE request attributes that modern clients do not send.
+SecurityEvent
+| where EventID in (4886, 4887)
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| where Attributes has_any ("certfile", "cdc:", "rmd:", "CRLPartitionIndex",
+                            "CertificateUsage", "ValidityPeriod")
+| project TimeGenerated, Computer, EventID,
+          Requester = tostring(AdditionalFields.Requester),
+          Subject = tostring(AdditionalFields.Subject), Attributes
+| order by TimeGenerated desc

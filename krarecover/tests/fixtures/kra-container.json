@@ -1,0 +1,40 @@
+{
+  "container": "CN=KRA,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+  "objects": [
+    {
+      "cn": "Administrator",
+      "objectClass": ["top", "person", "organizationalPerson", "user"],
+      "certificates": [
+        {
+          "subject": "CN=Administrator,CN=Users,DC=lab,DC=local",
+          "thumbprint": "4E9B1F0C8A7D6E5F4A3B2C1D0E9F8A7B6C5D4E3F",
+          "notBefore": "2026-12-01T09:00:00Z",
+          "notAfter": "2031-12-01T09:00:00Z"
+        }
+      ],
+      "aces": [
+        { "principal": "S-1-5-18", "mask": 268435456, "aceType": "AccessAllowed", "inherited": true },
+        { "principal": "LAB\\Domain Admins", "mask": 268435456, "aceType": "AccessAllowed", "inherited": true },
+        { "principal": "LAB\\alice", "mask": 32, "aceType": "AccessAllowed", "inherited": true },
+        { "principal": "LAB\\bob", "mask": 32, "aceType": "AccessDenied", "inherited": false },
+        { "principal": "LAB\\Domain Users", "mask": 131220, "aceType": "AccessAllowed", "inherited": true }
+      ]
+    },
+    {
+      "cn": "KRA-Rogue",
+      "objectClass": ["top", "person", "organizationalPerson", "user"],
+      "certificates": [
+        {
+          "subject": "CN=KRA-Rogue,CN=Users,DC=lab,DC=local",
+          "thumbprint": "AABBCCDDEEFF00112233445566778899AABBCCDD",
+          "notBefore": "2026-01-01T00:00:00Z",
+          "notAfter": "2026-06-01T00:00:00Z"
+        }
+      ],
+      "aces": [
+        { "principal": "LAB\\svc-backup", "mask": 1073741824, "aceType": "AccessAllowed", "inherited": false },
+        { "principal": "S-1-5-18", "mask": 268435456, "aceType": "AccessAllowed", "inherited": true }
+      ]
+    }
+  ]
+}

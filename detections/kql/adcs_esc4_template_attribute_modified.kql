@@ -1,0 +1,20 @@
+// ESC4: security-relevant template attribute modified, real time via 5136.
+// Requires Directory Service Changes auditing on the DC that processes the write.
+SecurityEvent
+| where EventID == 5136
+| where ObjectClass has "pKICertificateTemplate"
+| where AttributeLDAPDisplayName in (
+    "msPKI-Certificate-Name-Flag",
+    "msPKI-Enrollment-Flag",
+    "msPKI-RA-Signature",
+    "msPKI-Certificate-Application-Policy",
+    "msPKI-RA-Application-Policies",
+    "pKIExtendedKeyUsage",
+    "nTSecurityDescriptor")
+// %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38).
+// A single-value replace logs both halves; only the add carries the attack
+// value, so the KQL filters the same value as the Sigma rule.
+| where OperationType == "%%14674"
+| project TimeGenerated, Computer, SubjectAccount, ObjectDN,
+          AttributeLDAPDisplayName, AttributeValue, OperationType
+| order by TimeGenerated desc

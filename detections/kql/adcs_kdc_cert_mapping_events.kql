@@ -1,0 +1,36 @@
+// KDC certificate-mapping events, System log, provider
+// Microsoft-Windows-Kerberos-Key-Distribution-Center (measured, retest R1
+// item 16). The provider column renders as EventSourceName in the classic
+// Event table and ProviderName in WindowsEvent via AMA: validate the
+// mapping in the lab first, and query by Id only after the provider filter
+// works, because Kernel-Power's event 41 collides.
+// 39: no usable strong mapping, no SID extension. Warning = compatibility
+//     mode allowed it (a 4768 with PreAuthType 16 and the certificate serial
+//     follows). Error = refused, and no 4768 appears in the window.
+// 40: refused because the certificate predates the account (IssuanceTime vs
+//     AccountCreationTime). Compatibility mode only; at enforcement level 2
+//     the same certificate yields 39 Error.
+// 41: the certificate's SID extension belongs to a different account than
+//     the one it maps to. The strongest signal, independent of the
+//     enforcement level, and the shape of a forged certificate with a
+//     stolen SID. Escalate every 41.
+// A refused PKINIT leaves no 4768, so check the 4768 join before calling a
+// 39/40/41 a false positive.
+let kdcEvents = Event
+| where EventID in (39, 40, 41)
+| where EventSourceName == "Microsoft-Windows-Kerberos-Key-Distribution-Center"
+| extend AccountName = tostring(parse_json(EventData).AccountName)
+| extend Subject = tostring(parse_json(EventData).Subject)
+| extend Issuer = tostring(parse_json(EventData).Issuer)
+| extend SerialNumber = tostring(parse_json(EventData).SerialNumber)
+| extend Thumbprint = tostring(parse_json(EventData).Thumbprint)
+| extend AccountSid = tostring(parse_json(EventData).AccountSid)
+| extend CertificateSid = tostring(parse_json(EventData).CertificateSid);
+let refusals = kdcEvents
+| where EventLevelName == "Error" or isnotempty(CertificateSid);
+let allowed = kdcEvents
+| where EventLevelName == "Warning";
+union refusals, allowed
+| project TimeGenerated, Computer, EventID, EventLevelName, AccountName,
+          Subject, Issuer, SerialNumber, Thumbprint, AccountSid, CertificateSid
+| order by TimeGenerated desc

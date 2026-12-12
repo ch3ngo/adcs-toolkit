@@ -1,0 +1,17 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc1_request_san_attribute",
+    "kind":  "positive",
+    "captured":  "2026-12-02T03:27:58.2305635Z",
+    "note":  "Captured on CA01.lab.local from Security, record 11023.",
+    "event":  {
+                  "EventID":  4886,
+                  "Channel":  "Security",
+                  "Computer":  "CA01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  11023,
+                  "RequestId":  "29",
+                  "Requester":  "LAB\\alice",
+                  "Attributes":  "CertificateTemplate:ESC1-SAN\nSAN:upn=administrator@lab.local\u0026url=tag:microsoft.com,2022-09-14:sid:S-1-5-21-1111111111-2222222222-3333333333-500"
+              }
+}

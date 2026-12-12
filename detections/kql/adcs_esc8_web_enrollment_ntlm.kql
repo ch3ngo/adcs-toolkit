@@ -1,0 +1,30 @@
+// ESC8: machine certificate issued from the certsrv web enrollment form.
+// 4887 on 20348.587 has no AuthenticationService; the NTLM fact is the CA-side
+// 4624 (type 3, NTLM) from the attacker host, so both are correlated here.
+// IIS adds POST /certsrv/certfnsh.asp with cs-username = the machine account.
+let enrollments = SecurityEvent
+| where EventID == 4887
+| extend Requester = tostring(AdditionalFields.Requester)
+| extend RequesterAccount = tostring(split(Requester, "\\")[-1])
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| extend Subject = tostring(AdditionalFields.Subject)
+| where Requester endswith "$" and Attributes has "ccm:"
+| project EnrollTime = TimeGenerated, Computer, Requester, RequesterAccount,
+          Subject, Attributes;
+// No summarize before the join: a single max(TimeGenerated) per account taken
+// over the whole queried logon history returns a logon that can sit outside
+// the correlation window even when a valid one fired inside it. Keep every
+// logon and let the time constraint pick the one that belongs to the issuance.
+let caLogons = SecurityEvent
+| where EventID == 4624 and LogonType == 3
+| where AuthenticationPackageName =~ "NTLM"
+| project LogonTime = TimeGenerated, Account = tostring(Account),
+          SourceIp = IpAddress, SourceHost = WorkstationName;
+enrollments
+| join kind=leftouter caLogons on $left.RequesterAccount == $right.Account
+| where isnull(LogonTime) or LogonTime between (EnrollTime - 5m .. EnrollTime + 1m)
+| summarize arg_max(LogonTime, SourceIp, SourceHost)
+    by EnrollTime, Computer, Requester, Subject, Attributes
+| project EnrollTime, Computer, Requester, Subject, Attributes,
+          LogonTime, SourceIp, SourceHost
+| order by EnrollTime desc

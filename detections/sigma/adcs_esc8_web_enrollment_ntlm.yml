@@ -1,0 +1,42 @@
+title: AD CS machine certificate issued from the web enrollment form to a machine account
+id: 7ee959bd-b2ef-4610-87ba-331b2ab2b473
+status: experimental
+description: >
+  A 4887 issued certificate for a machine account whose request attributes
+  carry the web enrollment form marker (ccm:). This is the ESC8 shape when the
+  relay target is /certsrv: the CA issues to the relayed machine identity.
+
+  Corrected 02/12/2026 on Server 2022 20348.587: 4887 on this build carries
+  only RequestId, Requester, Attributes, Disposition, SubjectKeyIdentifier and
+  Subject. It has no AuthenticationService and no DCOMorRPC field, so a rule
+  cannot test NTLM on the CA event itself. The NTLM fact comes from the CA-side
+  4624 (type 3, NTLM, source = attacker) correlated in the KQL, and from the
+  IIS log line for POST /certsrv/certfnsh.asp. The ccm: marker is the CA name
+  line the web form sends; flip it against a real baseline before relying on
+  it in another estate.
+references:
+  - ../../../research/esc8.md
+  - ../../../research/esc11.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4887
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4887
+    Disposition: '3'
+  machine_requester:
+    Requester|endswith: '$'
+  web_enrollment_form:
+    Attributes|contains: 'ccm:'
+  condition: selection and machine_requester and web_enrollment_form
+falsepositives:
+  - Legacy machine enrollment clients that use the certsrv form and NTLM
+  - Third-party provisioning appliances enrolling on behalf of machines
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1557.001
+  - attack.t1649

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oidlink"
+version = "0.1.0"
+description = "ESC13 amplification checker: issuance policy OIDs, group links and template enrollability (T11 / H18)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+collect = ["ldap3>=2.9"]
+dev = ["pytest>=8", "ldap3>=2.9", "cryptography>=41"]
+
+[project.scripts]
+oidlink = "oidlink.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["oidlink*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

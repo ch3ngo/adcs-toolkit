@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc9_esc10_upn_change_4738",
+  "kind": "negative",
+  "captured": null,
+  "note": "Synthetic: bob's UPN set back to bob@lab.local after the ESC9 request, the normal shape.",
+  "event": {
+    "EventID": 4738,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+    "SubjectUserName": "alice",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x98280",
+    "TargetUserName": "bob",
+    "TargetDomainName": "LAB",
+    "TargetSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+    "UserPrincipalName": "bob@lab.local",
+    "SamAccountName": "bob",
+    "UserAccountControl": "%%2080",
+    "OldUacValue": "0x10",
+    "NewUacValue": "0x10"
+  }
+}

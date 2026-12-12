@@ -1,0 +1,36 @@
+title: AD CS Any Purpose EKU template loaded or updated
+id: 50c78149-1159-4b2d-8fca-b3bcdd153d62
+status: experimental
+description: >
+  A template carrying the Any Purpose EKU (2.5.29.37.0) was loaded (4898) or
+  updated (4899). Any Purpose templates are the ESC2 primitive and are the
+  default outcome of some ESC4 write patterns. A null EKU template cannot be
+  detected by substring: it has no EKU text to match, so this rule misses it
+  by design. Requires EDITF_AUDITCERTTEMPLATELOAD on the CA, which most
+  estates do not have.
+references:
+  - ../../../research/esc2.md
+  - ../../../research/esc4.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4899
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4898
+      - 4899
+  any_purpose:
+    TemplateContent|contains: '2.5.29.37.0'
+  any_purpose_new:
+    NewTemplateContent|contains: '2.5.29.37.0'
+  condition: selection and (any_purpose or any_purpose_new)
+falsepositives:
+  - Legacy Any Purpose templates kept for a documented business reason
+  - Migration tooling that stages Any Purpose templates before removal
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649

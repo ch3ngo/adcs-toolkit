@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Native build output (mockksp)
+mockksp/bin/
+mockksp/obj/
+mockksp/build/
+*.dll
+*.exe
+
+# Logs and local notes
+*.log
+*PRIVATE*
+*HANDOFF*
+*STATUS*
+
+# Editors and OS
+.DS_Store
+
+# Keys and certificates produced by lab runs
+*.pfx
+*.p12
+*.key
+*.pem
+!**/fixtures/**/*.pem
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+# Windows / editors
+*:Zone.Identifier
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc9_esc10_upn_change_4738",
+  "kind": "positive",
+  "captured": null,
+  "note": "Synthetic: alice sets bob's UPN to 'administrator' (no domain part), the ESC9 write that the 5136 capture at 2026-12-03T01:17:40Z shows at the directory layer. Here it is the 4738 rendering for estates without DS Change auditing.",
+  "event": {
+    "EventID": 4738,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+    "SubjectUserName": "alice",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x98278",
+    "TargetUserName": "bob",
+    "TargetDomainName": "LAB",
+    "TargetSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+    "UserPrincipalName": "administrator",
+    "SamAccountName": "bob",
+    "UserAccountControl": "%%2080",
+    "OldUacValue": "0x10",
+    "NewUacValue": "0x10"
+  }
+}

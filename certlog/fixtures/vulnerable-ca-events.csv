@@ -1,0 +1,4 @@
+EventID,TimeCreated,RequestID,Requester,Attributes,SerialNumber
+4886,2026-11-20T09:00:00Z,1,LAB\alice,"CertificateTemplate:User
+SAN:upn=administrator%40lab.local&dns=dc01.lab.local",1A2B3C4D5E6F708192A3B4C5D6E7F801
+4887,2026-11-20T09:05:00Z,9002,LAB\mallory,CertificateTemplate:NoPersist,7A7A7A7A7A7A7A7A7A7A7A7A7A7A7A7A

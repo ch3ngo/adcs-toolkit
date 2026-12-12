@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc14_altsecurityidentities_modified",
+  "kind": "negative",
+  "captured": null,
+  "note": "Explicit weak certificate mapping written to Bob, against a normal UPN edit.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "ObjectDN": "CN=Bob,CN=Users,DC=lab,DC=local",
+    "ObjectClass": "user",
+    "AttributeLDAPDisplayName": "userPrincipalName",
+    "AttributeValue": "bob@lab.local",
+    "OperationType": "%%14674",
+    "SubjectAccount": "LAB\\administrator",
+    "SubjectUserName": "administrator"
+  }
+}

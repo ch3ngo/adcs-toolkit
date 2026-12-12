@@ -1,0 +1,17 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc15_application_policies_request",
+  "kind": "positive",
+  "captured": "2026-12-11T21:28:50.9677010Z",
+  "note": "Security 4886 record 11973 is block 4bc Request 38: certipy req -template ESC15-V1ESS -application-policies 1.3.6.1.5.5.7.3.2, which the CA issued (a certificate was returned). The 4886 carries ApplicationPolicies:1.3.6.1.5.5.7.3.2 in Attributes. Replaces the earlier Request 52 fixture, which was an ESS-off request the CA rejected.",
+  "event": {
+    "EventID": 4886,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 11973,
+    "RequestId": "38",
+    "Requester": "LAB\\alice",
+    "Attributes": "CertificateTemplate:ESC15-V1ESS\nApplicationPolicies:1.3.6.1.5.5.7.3.2"
+  }
+}

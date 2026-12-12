@@ -1,0 +1,11 @@
+// ESC1/ESC3 issuance seed: 4887 for a request that carried a supplied SAN,
+// with the Subject/Requester comparison that Sigma cannot express.
+SecurityEvent
+| where EventID == 4887
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| extend Requester  = tostring(AdditionalFields.Requester)
+| extend Subject    = tostring(AdditionalFields.Subject)
+| where Attributes has_any ("san:upn=", "san:dns=", "san:email=")
+| extend SubjectMismatch = isnotempty(Subject) and isnotempty(Requester) and Subject !has Requester
+| project TimeGenerated, Computer, Requester, Subject, SubjectMismatch, Attributes
+| order by TimeGenerated desc

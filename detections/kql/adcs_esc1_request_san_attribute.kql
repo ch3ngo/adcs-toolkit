@@ -1,0 +1,10 @@
+// ESC1/ESC6 request shape: a supplied SAN attribute in a certificate request.
+// Field mapping note: on Sentinel SecurityEvent, the 4886 EventData lands in
+// AdditionalFields; validate the names on the lab CA before shipping.
+SecurityEvent
+| where EventID == 4886
+| extend Attributes = tostring(AdditionalFields.Attributes)
+| extend Requester  = tostring(AdditionalFields.Requester)
+| where Attributes has_any ("san:upn=", "san:dns=", "san:email=")
+| project TimeGenerated, Computer, Requester, Attributes
+| order by TimeGenerated desc

@@ -1,0 +1,20 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc3_on_behalf_of_4887",
+  "kind": "negative",
+  "captured": "2026-12-03T12:16:42Z",
+  "note": "Real capture on CA01.lab.local from Security, record 12813 (retest R1 item 9, evidence 52-item9-esc3-full.txt): a normal self-enrollment. The Requester (LAB\\bob) and the Subject CN (bob) agree, so the Subject-versus-Requester comparison in the KQL companion passes it by.",
+  "event": {
+    "EventID": 4887,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 12813,
+    "RequestId": "31",
+    "Requester": "LAB\\bob",
+    "Subject": "CN=bob, CN=Users, DC=lab, DC=local",
+    "Attributes": "CertificateTemplate:User",
+    "Disposition": "3",
+    "SubjectKeyIdentifier": "0b d4 07 4c ba 67 b0 f8 23 1d 1e 8b dc fd 3e 08 5f 22 fa ba"
+  }
+}

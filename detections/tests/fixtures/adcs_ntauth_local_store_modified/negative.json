@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "rule": "adcs_ntauth_local_store_modified",
+  "kind": "negative",
+  "captured": null,
+  "note": "A 4657 value write on the same host but outside the NTAuth store path.",
+  "event": {
+    "EventID": 4657,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "SubjectUserSid": "S-1-5-18",
+    "SubjectUserName": "DC01$",
+    "SubjectDomainName": "LAB",
+    "ObjectName": "\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Kdc\\StrongCertificateBindingEnforcement",
+    "ObjectValueName": "StrongCertificateBindingEnforcement",
+    "OperationType": "%%1904",
+    "ProcessName": "C:\\Windows\\System32\\reg.exe",
+    "HandleId": "0x1a0"
+  }
+}

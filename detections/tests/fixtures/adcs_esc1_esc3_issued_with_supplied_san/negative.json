@@ -1,0 +1,20 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc1_esc3_issued_with_supplied_san",
+    "kind":  "negative",
+    "captured":  "2026-12-02T03:27:51.8625867Z",
+    "note":  "Captured on CA01.lab.local from Security, record 11014.",
+    "event":  {
+                  "EventID":  4887,
+                  "Channel":  "Security",
+                  "Computer":  "CA01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  11014,
+                  "RequestId":  "27",
+                  "Requester":  "LAB\\alice",
+                  "Attributes":  "CertificateTemplate:User",
+                  "Disposition":  "3",
+                  "SubjectKeyIdentifier":  "34 65 0c 89 3e 03 25 64 97 16 42 de 52 13 e2 5c 7c f6 22 40",
+                  "Subject":  "CN=alice, CN=Users, DC=lab, DC=local"
+              }
+}

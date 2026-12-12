@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "rule": "adcs_request_legacy_attributes",
+  "kind": "positive",
+  "captured": null,
+  "note": "Request carrying certfile/cdc/rmd, against a plain request.",
+  "event": {
+    "EventID": 4886,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "55",
+    "Requester": "LAB\\alice",
+    "Subject": "CN=alice",
+    "Attributes": "CertificateTemplate:User\ncertfile:MIICpjCCAZ6gAwIBAgIQ...\ncdc:0\nrmd:0\n"
+  }
+}

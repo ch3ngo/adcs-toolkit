@@ -1,0 +1,19 @@
+// ESC6: EditFlags changed through the registry (4657) or the CA API (4891).
+// The 4657 branch needs Registry auditing plus a SACL on the CertSvc key.
+let regChange = SecurityEvent
+| where EventID == 4657
+| extend ObjectName = tostring(AdditionalFields.ObjectName)
+| extend ObjectValueName = tostring(AdditionalFields.ObjectValueName)
+| where ObjectValueName == "EditFlags"
+| where ObjectName has @"\Services\CertSvc\Configuration\"
+| extend Source = "registry", Entry = ObjectName;
+let apiChange = SecurityEvent
+| where EventID == 4891
+| extend Entry = tostring(AdditionalFields.Entry)
+| where Entry has "EditFlags"
+| extend Source = "ca-api";
+union regChange, apiChange
+| project TimeGenerated, Computer, Source, SubjectUserName, Entry,
+          ObjectValueName = tostring(AdditionalFields.ObjectValueName),
+          NewValue = tostring(AdditionalFields.NewValue)
+| order by TimeGenerated desc

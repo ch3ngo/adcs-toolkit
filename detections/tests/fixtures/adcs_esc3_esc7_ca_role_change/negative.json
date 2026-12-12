@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc3_esc7_ca_role_change",
+  "kind": "negative",
+  "captured": null,
+  "note": "Certificate manager role granted, against an ordinary issuance.",
+  "event": {
+    "EventID": 4887,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "46",
+    "Requester": "LAB\\alice",
+    "Subject": "CN=alice",
+    "SerialNumber": "6100000001A1B2C3D4E5F8",
+    "Disposition": "3",
+    "Attributes": "CertificateTemplate:User\n"
+  }
+}

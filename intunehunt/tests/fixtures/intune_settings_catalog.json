@@ -1,0 +1,37 @@
+{
+  "value": [
+    {
+      "id": "44444444-4444-4444-4444-444444444444",
+      "name": "SCEP via settings catalog",
+      "platforms": "windows10",
+      "templateReference": {
+        "templateId": "00000000-0000-0000-0000-000000000000_scep",
+        "templateDisplayName": "SCEP certificate"
+      },
+      "settings": [
+        {
+          "id": "0",
+          "settingInstance": {
+            "@odata.type": "#microsoft.graph.deviceManagementConfigurationSimpleSettingInstance",
+            "settingDefinitionId": "device_vendor_msft_policy_config_certificates_scep_certificatetemplatename",
+            "simpleSettingValue": {
+              "@odata.type": "#microsoft.graph.deviceManagementConfigurationStringSettingValue",
+              "value": "IntuneConnector"
+            }
+          }
+        },
+        {
+          "id": "1",
+          "settingInstance": {
+            "@odata.type": "#microsoft.graph.deviceManagementConfigurationSimpleSettingInstance",
+            "settingDefinitionId": "device_vendor_msft_policy_config_certificates_scep_subjectalternativenameformatstring",
+            "simpleSettingValue": {
+              "@odata.type": "#microsoft.graph.deviceManagementConfigurationStringSettingValue",
+              "value": "{{DeviceName}}.corp.local"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

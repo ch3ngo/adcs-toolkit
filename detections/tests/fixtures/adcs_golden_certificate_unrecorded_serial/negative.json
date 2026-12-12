@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "rule": "adcs_golden_certificate_unrecorded_serial",
+  "kind": "negative",
+  "captured": null,
+  "note": "PKINIT TGT carrying certificate data (serial, thumbprint, issuer) to reconcile against the CA inventory, against a password TGT with no certificate fields. Synthetic: no 4768 for the golden or the ESC12 forged certificate exists in the evidence. The serial is the real golden certificate's (esc5c/golden.txt, cloned from request 27, which is why a serial-only reconcile treats the forgery as issued); the thumbprint is illustrative and stands for the value that is not in the inventory (retest R1 item 46).",
+  "event": {
+    "EventID": 4768,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "TargetUserName": "alice",
+    "TargetDomainName": "LAB",
+    "IpAddress": "10.0.0.20",
+    "Status": "0x0"
+  }
+}

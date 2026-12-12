@@ -1,0 +1,22 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc2_any_purpose_eku_template",
+    "kind":  "negative",
+    "captured":  "2026-12-02T03:27:43.1404979Z",
+    "note":  "Captured on CA01.lab.local from Security, record 11008.",
+    "event":  {
+                  "EventID":  4898,
+                  "Channel":  "Security",
+                  "Computer":  "CA01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  11008,
+                  "TemplateInternalName":  "Administrator",
+                  "TemplateVersion":  "4.1",
+                  "TemplateSchemaVersion":  "1",
+                  "TemplateOID":  "",
+                  "TemplateDSObjectFQDN":  "CN=Administrator,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+                  "DCDNSName":  "DC01.lab.local",
+                  "TemplateContent":  "\nflags = 0x1023a (66106)\n  CT_FLAG_ADD_EMAIL -- 0x2\n  CT_FLAG_PUBLISH_TO_DS -- 0x8\n  CT_FLAG_EXPORTABLE_KEY -- 0x10 (16)\n  CT_FLAG_AUTO_ENROLLMENT -- 0x20 (32)\n  CT_FLAG_ADD_TEMPLATE_NAME -- 0x200 (512)\n  CT_FLAG_IS_DEFAULT -- 0x10000 (65536)\n\nmsPKI-Private-Key-Flag = 0x10 (16)\n  CTPRIVATEKEY_FLAG_EXPORTABLE_KEY -- 0x10 (16)\n  CTPRIVATEKEY_FLAG_ATTEST_NONE -- 0x0\n  TEMPLATE_SERVER_VER_NONE\u003c\u003cCTPRIVATEKEY_FLAG_SERVERVERSION_SHIFT -- 0x0\n  TEMPLATE_CLIENT_VER_NONE\u003c\u003cCTPRIVATEKEY_FLAG_CLIENTVERSION_SHIFT -- 0x0\n\nmsPKI-Certificate-Name-Flag = 0xa6000000 (2785017856)\n  CT_FLAG_SUBJECT_ALT_REQUIRE_UPN -- 0x2000000 (33554432)\n  CT_FLAG_SUBJECT_ALT_REQUIRE_EMAIL -- 0x4000000 (67108864)\n  CT_FLAG_SUBJECT_REQUIRE_EMAIL -- 0x20000000 (536870912)\n  CT_FLAG_SUBJECT_REQUIRE_DIRECTORY_PATH -- 0x80000000 (2147483648)\n\nmsPKI-Enrollment-Flag = 0x29 (41)\n  CT_FLAG_INCLUDE_SYMMETRIC_ALGORITHMS -- 0x1\n  CT_FLAG_PUBLISH_TO_DS -- 0x8\n  CT_FLAG_AUTO_ENROLLMENT -- 0x20 (32)\n\nmsPKI-Template-Schema-Version = 1\n\nrevision = 4\n\nmsPKI-Template-Minor-Revision = 1\n\npKIDefaultKeySpec = 1\n\npKIExpirationPeriod = 1 Years\n\npKIOverlapPeriod = 6 Weeks\n\ncn = Administrator\n\ndistinguishedName = Administrator\n\npKIKeyUsage = a0\n\ndisplayName = Administrator\n\ntemplateDescription = User\n\npKIExtendedKeyUsage =\n  1.3.6.1.4.1.311.10.3.1 Microsoft Trust List Signing\n  1.3.6.1.4.1.311.10.3.4 Encrypting File System\n  1.3.6.1.5.5.7.3.4 Secure Email\n  1.3.6.1.5.5.7.3.2 Client Authentication\n\npKIDefaultCSPs =\n  Microsoft Enhanced Cryptographic Provider v1.0\n  Microsoft Base Cryptographic Provider v1.0\n\nmsPKI-Supersede-Templates =\n\nmsPKI-RA-Policies =\n\nmsPKI-RA-Application-Policies =\n\nmsPKI-Certificate-Policy =\n\nmsPKI-Certificate-Application-Policy =\n\npKICriticalExtensions =\n  2.5.29.15 Key Usage\n",
+                  "SecurityDescriptor":  "O:S-1-5-21-1111111111-2222222222-3333333333-519G:S-1-5-21-1111111111-2222222222-3333333333-519D:PAI(OA;;RPWPCR;0e10c968-78fb-11d2-90d4-00c04f79dc55;;DA)(OA;;RPWPCR;0e10c968-78fb-11d2-90d4-00c04f79dc55;;S-1-5-21-1111111111-2222222222-3333333333-519)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;DA)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;S-1-5-21-1111111111-2222222222-3333333333-519)(A;;LCRPLORC;;;AU)\n\nAllow\tLAB\\Domain Admins\n\tEnroll\nAllow\tLAB\\Enterprise Admins\n\tEnroll\nAllow(0x000f00ff)\tLAB\\Domain Admins\n\tFull Control\nAllow(0x000f00ff)\tLAB\\Enterprise Admins\n\tFull Control\nAllow(0x00020094)\tNT AUTHORITY\\Authenticated Users\n\tRead\n"
+              }
+}

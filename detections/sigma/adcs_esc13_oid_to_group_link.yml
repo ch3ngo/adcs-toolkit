@@ -1,0 +1,34 @@
+title: AD CS issuance policy linked to a group
+id: da360657-4b20-41ab-81f0-ca19161f16b9
+status: experimental
+description: >
+  msDS-OIDToGroupLink was added (5136, OperationType %%14674, Value Added) on
+  an msPKI-Enterprise-Oid object. This is the ESC13 primitive: the CA stamps
+  the linked group SID into the certificate's issuance policy, and the KDC
+  adds it to the PAC. A link on an OID that a low-privileged principal can
+  obtain is privilege escalation. The delete half (%%14675) is cleanup or
+  cover-up, not the primitive, so the rule selects the add only.
+references:
+  - ../../../research/esc13.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5136
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    ObjectClass: 'msPKI-Enterprise-Oid'
+    AttributeLDAPDisplayName: 'msDS-OIDToGroupLink'
+    # %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38).
+    OperationType: '%%14674'
+  condition: selection
+falsepositives:
+  - Planned issuance policy to group mapping by the PKI team
+  - Directory migration that re-creates OID links
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.t1649
+  - attack.t1098

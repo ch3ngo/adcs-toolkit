@@ -1,0 +1,19 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc11_icpr_enrollment_ntlm",
+  "kind": "negative",
+  "captured": "2026-12-02T19:12:00Z",
+  "note": "Real 4887 from CA01.lab.local, request 28: the same machine certificate shape, but issued through the certsrv web enrollment form (ESC8). Correctly does not match the ESC11 rule because the attributes carry the ccm: web form marker. Evidence: evidence/03-attacks/esc8/events/ca01/ca-events-key.xml.",
+  "event": {
+    "EventID": 4887,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "28",
+    "Requester": "LAB\\DC01$",
+    "Attributes": "\nCertificateTemplate:DomainController\nccm:CA01.lab.local",
+    "Disposition": "3",
+    "SubjectKeyIdentifier": "24 1e 69 d5 75 bf 85 51 70 bb a4 ed 3d 98 4e d1 f1 4f 6b 05",
+    "Subject": "CN=DC01.lab.local"
+  }
+}

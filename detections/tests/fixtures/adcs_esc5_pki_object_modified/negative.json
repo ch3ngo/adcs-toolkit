@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc5_pki_object_modified",
+  "kind": "negative",
+  "captured": null,
+  "note": "Rogue CA added to NTAuthCertificates, against a normal user attribute edit.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "ObjectDN": "CN=alice,CN=Users,DC=lab,DC=local",
+    "ObjectClass": "user",
+    "AttributeLDAPDisplayName": "description",
+    "AttributeValue": "test",
+    "OperationType": "%%14674",
+    "SubjectAccount": "LAB\\administrator",
+    "SubjectUserName": "administrator"
+  }
+}

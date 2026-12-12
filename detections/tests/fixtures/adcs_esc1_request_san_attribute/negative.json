@@ -1,0 +1,17 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc1_request_san_attribute",
+    "kind":  "negative",
+    "captured":  "2026-12-02T03:27:52.2018320Z",
+    "note":  "Captured on CA01.lab.local from Security, record 11018.",
+    "event":  {
+                  "EventID":  4886,
+                  "Channel":  "Security",
+                  "Computer":  "CA01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  11018,
+                  "RequestId":  "28",
+                  "Requester":  "LAB\\alice",
+                  "Attributes":  "CertificateTemplate:ESC2-AnyPurpose"
+              }
+}

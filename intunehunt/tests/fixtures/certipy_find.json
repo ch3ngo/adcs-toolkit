@@ -1,0 +1,40 @@
+{
+  "Certificate Authorities": {
+    "0": {
+      "CA Name": "LAB-CA01-CA",
+      "DNS Name": "CA01.corp.local",
+      "Certificate Templates": ["IntuneConnector", "User"]
+    }
+  },
+  "Certificate Templates": {
+    "0": {
+      "Template Name": "IntuneConnector",
+      "Display Name": "IntuneConnector",
+      "Enabled": true,
+      "Client Authentication": true,
+      "Enrollee Supplies Subject": true,
+      "Requires Manager Approval": false,
+      "Authorized Signatures": 0,
+      "Permissions": {
+        "Enrollment Permissions": {
+          "Users": ["CORP\\svc-ndes$"],
+          "Groups": ["CORP\\Domain Users", "CORP\\Domain Computers"]
+        }
+      }
+    },
+    "1": {
+      "Template Name": "User",
+      "Display Name": "User",
+      "Enabled": true,
+      "Client Authentication": true,
+      "Enrollee Supplies Subject": false,
+      "Requires Manager Approval": false,
+      "Authorized Signatures": 0,
+      "Permissions": {
+        "Enrollment Permissions": {
+          "Groups": ["CORP\\Domain Users"]
+        }
+      }
+    }
+  }
+}

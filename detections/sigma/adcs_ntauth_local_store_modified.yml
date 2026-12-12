@@ -1,0 +1,36 @@
+title: AD CS NTAuth local store modified on a domain controller
+id: 7f6a3c2e-51b0-4c0e-9a6e-4f2c8d1b7a35
+status: experimental
+description: >
+  A write to the DC-local NTAuth store the KDC reads live
+  (HKLM\SOFTWARE\Microsoft\EnterpriseCertificates\NTAuth\Certificates).
+  Adding a CA certificate here makes that CA trusted for PKINIT without a
+  reboot. When the Certificate Services Client auto-enrollment policy is
+  enabled on the domain controllers, an LDAP write to CN=NTAuthCertificates
+  is synced into this store by the computer account, which is what the
+  captured event shows: SubjectUserName DC01$ creating the thumbprint subkey
+  and its Blob value. Requires a registry SACL on the key (audit 4657) and
+  the Registry object-access audit subcategory.
+references:
+  - ../../../results/retest-r2.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4657
+author: diego
+date: 2026/12/04
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_event:
+    EventID: 4657
+  selection_key:
+    ObjectName|contains:
+      - '\REGISTRY\MACHINE\SOFTWARE\Microsoft\EnterpriseCertificates\NTAuth\Certificates'
+  condition: selection_event and selection_key
+falsepositives:
+  - Planned CA rollover or NTAuth cleanup by the PKI team
+  - Auto-enrollment sync that follows a legitimate NTAuth change
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649
+  - attack.t1553

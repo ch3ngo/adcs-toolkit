@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "rule": "adcs_template_enrollment_flag_no_security_extension",
+  "kind": "negative",
+  "captured": null,
+  "note": "CT_FLAG_NO_SECURITY_EXTENSION set, against a reset to 0.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "ObjectDN": "CN=ESC4-Template,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "ObjectClass": "pKICertificateTemplate",
+    "AttributeLDAPDisplayName": "msPKI-Enrollment-Flag",
+    "AttributeValue": 0,
+    "OperationType": "%%14674",
+    "SubjectAccount": "LAB\\administrator",
+    "SubjectUserName": "administrator"
+  }
+}

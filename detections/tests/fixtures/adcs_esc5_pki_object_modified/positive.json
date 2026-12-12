@@ -1,0 +1,29 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc5_pki_object_modified",
+    "kind":  "positive",
+    "captured":  "2026-12-02T04:52:49.8358346Z",
+    "note":  "Captured on DC01.lab.local from Security, record 19799.",
+    "event":  {
+                  "EventID":  5136,
+                  "Channel":  "Security",
+                  "Computer":  "DC01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  19799,
+                  "OpCorrelationID":  "{00000000-0000-0000-0000-000000000010}",
+                  "AppCorrelationID":  "-",
+                  "SubjectUserSid":  "S-1-5-21-1111111111-2222222222-3333333333-1104",
+                  "SubjectUserName":  "bob",
+                  "SubjectDomainName":  "LAB",
+                  "SubjectLogonId":  "0x224cbc",
+                  "DSName":  "lab.local",
+                  "DSType":  "%%14676",
+                  "ObjectDN":  "CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+                  "ObjectGUID":  "{00000000-0000-0000-0000-000000000003}",
+                  "ObjectClass":  "certificationAuthority",
+                  "AttributeLDAPDisplayName":  "cACertificate",
+                  "AttributeSyntaxOID":  "2.5.5.10",
+                  "AttributeValue":  "%%14672",
+                  "OperationType":  "%%14674"
+              }
+}

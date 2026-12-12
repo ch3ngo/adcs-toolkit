@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc13_oid_to_group_link",
+  "kind": "positive",
+  "captured": null,
+  "note": "Synthetic, corrected 03/12/2026 (retest R1 item 38): the only real capture of this write, record 18417, is the delete half (%%14675, the link removal), and no %%14674 add capture exists. The field values are record 18417's with OperationType corrected to the measured Value Added code.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 18417,
+    "OpCorrelationID": "{00000000-0000-0000-0000-000000000006}",
+    "AppCorrelationID": "-",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+    "SubjectUserName": "Administrator",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x42e82",
+    "DSName": "lab.local",
+    "DSType": "%%14676",
+    "ObjectDN": "CN=106.3B5680B782D74F918AF0D3E1A8C6B620,CN=OID,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "ObjectGUID": "{00000000-0000-0000-0000-000000000005}",
+    "ObjectClass": "msPKI-Enterprise-Oid",
+    "AttributeLDAPDisplayName": "msDS-OIDToGroupLink",
+    "AttributeSyntaxOID": "2.5.5.1",
+    "AttributeValue": "CN=ESC13-Admins,OU=Groups,DC=lab,DC=local",
+    "OperationType": "%%14674"
+  }
+}

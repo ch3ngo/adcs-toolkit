@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc16_disableextensionlist_modified",
+  "kind": "positive",
+  "captured": null,
+  "note": "SID extension disabled, against a no-op EditFlags write.",
+  "event": {
+    "EventID": 4657,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "ObjectName": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\CertSvc\\Configuration\\LAB-CA01-CA\\PolicyModules\\CertificateAuthority_MicrosoftDefault.Policy",
+    "ObjectValueName": "DisableExtensionList",
+    "OldValue": "",
+    "NewValue": "1.3.6.1.4.1.311.25.2",
+    "OperationType": "%%1905",
+    "SubjectUserName": "alice"
+  }
+}

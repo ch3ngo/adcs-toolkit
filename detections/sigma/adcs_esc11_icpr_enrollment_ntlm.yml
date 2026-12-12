@@ -1,0 +1,45 @@
+title: AD CS machine certificate issued over ICPR with no web form marker
+id: 32ddf8da-bdf1-46c2-af6f-54f1900e7b1c
+status: experimental
+description: >
+  A 4887 issued certificate for a machine account where the request attributes
+  carry the template name but no web enrollment form marker (ccm:) and no CES
+  proxy URI. That is the ICPR shape: an RPC enrollment relayed from a coerced
+  machine account, with no IIS request at all.
+
+  Corrected 02/12/2026 on Server 2022 20348.587: 4887 on this build carries no
+  AuthenticationService and no DCOMorRPC field, so the original "NTLM + RPC"
+  condition cannot fire. The transport is inferred from the attribute
+  rendering (measured: ICPR leaves "CertificateTemplate:<name>", the certsrv
+  form leaves a leading newline plus a ccm:<CA host> line, the CES proxy
+  leaves ProxyURI:<url>). Pair with a CA-side 4624 type 3 NTLM from a host
+  that is not the requester.
+references:
+  - ../../../research/esc11.md
+  - ../../../research/esc8.md
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4887
+    Disposition: '3'
+  machine_requester:
+    Requester|endswith: '$'
+  template_attribute:
+    Attributes|contains: 'CertificateTemplate:'
+  filter_web_form:
+    Attributes|contains: 'ccm:'
+  filter_ces_proxy:
+    Attributes|contains: 'ProxyURI:'
+  condition: selection and machine_requester and template_attribute and not (filter_web_form or filter_ces_proxy)
+falsepositives:
+  - Legacy enrollment clients that use RPC with NTLM by design
+  - Management tooling that has not been migrated to Kerberos
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1557.001
+  - attack.t1649

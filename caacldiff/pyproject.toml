@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caacldiff"
+version = "0.1.0"
+description = "Diff the CA security descriptor in the registry against the AD pKIEnrollmentService copy (T7 / H11)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+collect = ["ldap3>=2.9", "impacket>=0.11"]
+dev = ["pytest>=8", "impacket>=0.11", "ldap3>=2.9"]
+
+[project.scripts]
+caacldiff = "caacldiff.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["caacldiff*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

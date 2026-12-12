@@ -1,0 +1,19 @@
+// ESC9/ESC10: identity attributes rewritten for certificate mapping abuse.
+let upnChange = SecurityEvent
+| where EventID == 5136
+| where AttributeLDAPDisplayName == "userPrincipalName"
+| where OperationType == "%%14674"   // value added (%%14675 is the delete half; measured R1 item 38)
+| extend NewUpn = tostring(AttributeValue)
+| where NewUpn !has "@" or NewUpn has "$@"
+| extend Vector = "esc9-upn";
+let schannelChange = SecurityEvent
+| where EventID == 4657
+| extend ObjectName = tostring(AdditionalFields.ObjectName)
+| extend ObjectValueName = tostring(AdditionalFields.ObjectValueName)
+| where ObjectValueName == "CertificateMappingMethods"
+| where ObjectName has @"\Control\SecurityProviders\Schannel\"
+| extend Vector = "esc10-schannel";
+union upnChange, schannelChange
+| project TimeGenerated, Computer, Vector, SubjectAccount, ObjectDN = ObjectDN,
+          NewValue = tostring(AttributeValue)
+| order by TimeGenerated desc

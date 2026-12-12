@@ -1,0 +1,52 @@
+title: KDC certificate mapping events (weak mapping, predating certificate, SID mismatch)
+id: 3188f019-8534-4142-9423-9d858fe79730
+status: experimental
+description: >
+  The Kerberos KDC logged a certificate-mapping event in the System log
+  (provider Microsoft-Windows-Kerberos-Key-Distribution-Center). Measured on
+  DC01 (retest R1 item 16) with one certificate per condition and all three
+  enforcement states:
+  39 is written for a certificate with no usable strong mapping and no SID
+  extension. Warning means compatibility mode allowed it and a 4768 with the
+  certificate serial and PreAuthType 16 follows; Error means it was refused
+  (StrongCertificateBindingEnforcement 2) and no 4768 appears in the window.
+  40 is the compatibility-mode refusal because the certificate predates the
+  account (IssuanceTime vs AccountCreationTime); it is never written at
+  enforcement level 2, where the same certificate yields 39 Error. Issuing
+  a certificate and creating the account minutes apart is inside the
+  backdating tolerance and produces no 40.
+  41 is written whenever the certificate carries a SID extension that
+  belongs to a different account than the one it maps to (AccountSid vs
+  CertificateSid). It is independent of the enforcement level and is the
+  strongest signal: the shape a forged certificate with a stolen SID leaves
+  on a patched DC.
+  A refused PKINIT leaves no 4768 at all, so the absence of a 4768 in the
+  window is part of the semantics. Informational on purpose: 39 Warning
+  fires on every logon with a legacy no-SID certificate while the domain is
+  in compatibility mode; use 39 Error without a 4768, and every 41, as the
+  escalation signals.
+references:
+  - ../../../results/retest-r1.md
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/certificate-binding-to-active-directory
+author: diego
+date: 2026/12/03
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    ProviderName: 'Microsoft-Windows-Kerberos-Key-Distribution-Center'
+    EventID:
+      - 39
+      - 40
+      - 41
+  # Kernel-Power also writes an event 41 in the System log; the provider
+  # filter keeps it out (querying by Id alone would collide).
+  condition: selection
+falsepositives:
+  - Event 39 Warning on every legacy no-SID certificate logon in compatibility mode
+  - Event 40 for accounts genuinely created after a legitimate certificate was issued
+level: informational
+tags:
+  - attack.credential-access
+  - attack.t1649

@@ -1,0 +1,34 @@
+title: AD CS request carrying a Microsoft Application Policies extension
+id: 032b510c-1d6c-4c8e-93d1-7e15855f4f34
+status: experimental
+description: >
+  A certificate request whose Attributes field references the Application
+  Policies extension (1.3.6.1.4.1.311.21.10), the ESC15 primitive for schema
+  v1 templates. The standard 4886 event does not expose raw CSR extension OIDs
+  in every collector; this rule depends on a CA audit shipper that renders the
+  request attributes. Where it is present, the string appears in Attributes.
+references:
+  - ../../../research/esc15.md
+  - ../../../research/new-attack-surface.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4886
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4886
+  application_policies:
+    Attributes|contains:
+      - '1.3.6.1.4.1.311.21.10'
+      - 'ApplicationPolicies'
+      - 'Application Policies'
+  condition: selection and application_policies
+falsepositives:
+  - Enrolment clients that legitimately send application policies
+  - Template or client combinations that always include the extension
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1649

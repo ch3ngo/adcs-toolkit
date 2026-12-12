@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc15_application_policies_request",
+  "kind": "negative",
+  "captured": null,
+  "note": "Request referencing the Application Policies extension, against a plain request.",
+  "event": {
+    "EventID": 4886,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "52",
+    "Requester": "LAB\\alice",
+    "Subject": "CN=alice",
+    "Attributes": "CertificateTemplate:User\n"
+  }
+}

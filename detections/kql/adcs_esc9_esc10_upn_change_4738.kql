@@ -1,0 +1,15 @@
+// ESC9/ESC10 identity swap at the account layer: 4738 with a rewritten UPN.
+// 4738 has no "which attribute changed" field, so require a non-empty UPN and
+// then test its shape. The 5136 companion is more precise when Directory
+// Service Changes auditing is on; this query is the fallback for estates that
+// only enabled account management auditing.
+// 4738 fields come from AdditionalFields, as with 4886/4887 in this pack.
+SecurityEvent
+| where EventID == 4738
+| extend NewUpn = tostring(AdditionalFields.UserPrincipalName)
+| extend Target = tostring(TargetUserName)
+| where isnotempty(NewUpn)
+| where NewUpn !has "@" or NewUpn has "$@"
+| project TimeGenerated, Computer, SubjectUserName, Target,
+          TargetDomainName, NewUpn
+| order by TimeGenerated desc

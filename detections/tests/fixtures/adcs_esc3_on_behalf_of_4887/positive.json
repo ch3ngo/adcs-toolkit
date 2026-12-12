@@ -1,0 +1,20 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc3_on_behalf_of_4887",
+  "kind": "positive",
+  "captured": "2026-12-03T12:58:14Z",
+  "note": "Real capture on CA01.lab.local from Security, record 12829 (retest R1 item 9, evidence 53-item9-esc3-issued.txt): the on-behalf-of issuance. Requester is the enrollment agent LAB\\alice, Subject is the target CN=bob, Attributes shows only CertificateTemplate:User with no on-behalf-of or SAN marker, Disposition 3 (issued). The issued certificate is bob's (serial 680000002992C5ED22F02C4547000000000029, SAN UPN:bob@lab.local).",
+  "event": {
+    "EventID": 4887,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 12829,
+    "RequestId": "41",
+    "Requester": "LAB\\alice",
+    "Subject": "CN=bob, CN=Users, DC=lab, DC=local",
+    "Attributes": "CertificateTemplate:User",
+    "Disposition": "3",
+    "SubjectKeyIdentifier": "af ca fc c3 f7 55 56 06 c0 e2 59 67 38 5f a0 65 54 07 5b 4a"
+  }
+}

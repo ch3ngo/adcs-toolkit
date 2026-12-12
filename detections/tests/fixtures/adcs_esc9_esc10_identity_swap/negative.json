@@ -1,0 +1,28 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc9_esc10_identity_swap",
+  "kind": "negative",
+  "captured": "2026-12-03T01:17:40.1756274+00:00",
+  "note": "Real capture: the delete half of the attack write, the removal of bob's normal UPN 'bob@lab.local' when it was replaced by 'administrator' (%%14675, same OpCorrelationID as the positive), not a restore. A restore is %%14675 with 'administrator' plus %%14674 with 'bob@lab.local'. The rule's %%14674 filter correctly ignores this event.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "AttributeValue": "bob@lab.local",
+    "SubjectUserName": "alice",
+    "AttributeSyntaxOID": "2.5.5.12",
+    "SubjectLogonId": "0x98278",
+    "ObjectDN": "CN=bob,CN=Users,DC=lab,DC=local",
+    "OperationType": "%%14675",
+    "ObjectClass": "user",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+    "AttributeLDAPDisplayName": "userPrincipalName",
+    "OpCorrelationID": "{00000000-0000-0000-0000-000000000007}",
+    "SubjectDomainName": "LAB",
+    "DSType": "%%14676",
+    "DSName": "lab.local",
+    "AppCorrelationID": "-",
+    "ObjectGUID": "{00000000-0000-0000-0000-000000000001}"
+  }
+}

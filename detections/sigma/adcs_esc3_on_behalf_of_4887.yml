@@ -1,0 +1,50 @@
+title: AD CS certificate issued to a different account than the requester
+id: 6ec25201-0c77-40d2-9280-b861fa504c5c
+status: experimental
+description: >
+  A certificate was issued (4887) whose Subject names a different account
+  than the Requester. This is the ESC3 on-behalf-of shape, measured in retest
+  R1 item 9: the enrollment agent (LAB\alice) requests a certificate for a
+  target (CN=bob) and the Requester field stays the agent, 4886 carries no
+  Subject at all in this build, and the Attributes field shows only
+  CertificateTemplate:<name> with no on-behalf-of or SAN marker, so no
+  string match can find it. The discriminator is the Subject-versus-Requester
+  comparison, which Sigma cannot express (two fields of one event), so this
+  rule is the seed: 4887 issuance excluding the machine-account
+  self-enrollment pattern, and the comparison plus the known CES/NDES
+  service-account exclusions live in the KQL companion. This rule replaces
+  the SAN-attribute comparison for the ESC3 path, because the on-behalf-of
+  issuance carries no SAN text (adcs_esc1_esc3_issued_with_supplied_san never
+  fires here).
+references:
+  - ../../../research/esc3.md
+  - ../../../results/retest-r1.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4887
+author: diego
+date: 2026/12/03
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4887
+  # Machine self-enrollment: the machine account requests its own
+  # certificate and the Subject CN matches the machine name.
+  filter_machine_self:
+    SubjectUserName|endswith: '$'
+  # Placeholder list: extend with the estate's CES/NDES service accounts,
+  # which legitimately request certificates on behalf of other principals.
+  filter_known_enrollment_services:
+    SubjectUserName:
+      - 'NDES-Service'
+      - 'CES-Service'
+  condition: selection and not filter_machine_self and not filter_known_enrollment_services
+falsepositives:
+  - 'Every human-requested certificate whose Subject differs from the
+    requester until the KQL comparison runs: helpdesk renewal workflows,
+    approved enrollment agents, service-account certificate requests'
+  - CES/NDES service accounts not in the exclusion list yet
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1649

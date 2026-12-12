@@ -1,0 +1,9 @@
+// ESC14: explicit certificate mapping written to an account.
+// Machine-initiated writes are common; filter or baseline them.
+SecurityEvent
+| where EventID == 5136
+| where AttributeLDAPDisplayName == "altSecurityIdentities"
+| where OperationType == "%%14674"   // value added (%%14675 is the delete half; measured R1 item 38)
+| where SubjectAccount !endswith "$"
+| project TimeGenerated, Computer, SubjectAccount, ObjectDN, AttributeValue, OperationType
+| order by TimeGenerated desc

@@ -1,0 +1,22 @@
+{
+    "synthetic": false,
+    "rule": "adcs_esc6_editflags_modified",
+    "kind": "positive",
+    "captured": "2026-12-02T17:04:14.2424698Z",
+    "note": "Real capture on CA01.lab.local, record 11525: alice, holding ManageCA on the CA, set policy EditFlags with ICertAdminD2 SetConfigEntry (Certify manage-ca --esc6). This is the ManageCA-to-ESC6 pivot, not a local registry edit, so it is the 4891 branch of the rule.",
+    "event": {
+        "EventID": 4891,
+        "Channel": "Security",
+        "Computer": "CA01.lab.local",
+        "Provider": "Microsoft-Windows-Security-Auditing",
+        "RecordId": 11525,
+        "TimeCreated": "2026-12-02T17:04:14.2424698Z",
+        "Node": "PolicyModules\\CertificateAuthority_MicrosoftDefault.Policy",
+        "Entry": "EditFlags",
+        "Value": "3473742",
+        "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+        "SubjectUserName": "alice",
+        "SubjectDomainName": "LAB",
+        "SubjectLogonId": "0xbe418"
+    }
+}

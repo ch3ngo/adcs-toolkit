@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc6_editflags_modified",
+  "kind": "negative",
+  "captured": null,
+  "note": "EDITF_ATTRIBUTESUBJECTALTNAME2 bit added to EditFlags, against an AuditFilter touch.",
+  "event": {
+    "EventID": 4657,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "ObjectName": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\CertSvc\\Configuration\\LAB-CA01-CA",
+    "ObjectValueName": "AuditFilter",
+    "OldValue": "127",
+    "NewValue": "127",
+    "OperationType": "%%1905",
+    "SubjectUserName": "administrator"
+  }
+}

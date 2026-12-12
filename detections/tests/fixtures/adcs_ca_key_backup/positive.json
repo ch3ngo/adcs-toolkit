@@ -1,0 +1,27 @@
+{
+  "synthetic": false,
+  "rule": "adcs_ca_key_backup",
+  "kind": "positive",
+  "captured": "2026-12-03T12:28:49Z",
+  "note": "Real capture on CA01.lab.local from Security, record 12076 (retest R1 item 39, evidence 32b-5058-backupkey-events.txt): certutil -backupkey run interactively, so the caller's own token (CA01\\Administrator, logon 0x21ffc) opens the CA machine key LAB-CA01-CA from ClientProcessId 2808, the certutil process of that run. This is the local-export branch of the rule. Item 39's table quotes PID 3764, which is the certutil whose PID the later capture printed (record 12206, 12:30:28); record 12076's own PID is 2808.",
+  "event": {
+    "EventID": 5058,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 12076,
+    "SubjectUserSid": "S-1-5-21-2358626088-1581991148-2954067634-500",
+    "SubjectUserName": "Administrator",
+    "SubjectDomainName": "CA01",
+    "SubjectLogonId": "0x21ffc",
+    "ClientProcessId": "2808",
+    "ClientCreationTime": "2026-12-03T12:28:49.4236292Z",
+    "ProviderName": "Microsoft Software Key Storage Provider",
+    "AlgorithmName": "UNKNOWN",
+    "KeyName": "LAB-CA01-CA",
+    "KeyType": "%%2499",
+    "KeyFilePath": "C:\\ProgramData\\Microsoft\\Crypto\\Keys\\d54294cba3a62f4c0611783ebc274efa_c038ccab-caa2-4909-bb8b-72911526835c",
+    "Operation": "%%2458",
+    "ReturnCode": "0x0"
+  }
+}

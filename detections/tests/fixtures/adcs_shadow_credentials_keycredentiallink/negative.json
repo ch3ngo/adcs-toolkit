@@ -1,0 +1,29 @@
+{
+  "synthetic": false,
+  "rule": "adcs_shadow_credentials_keycredentiallink",
+  "kind": "negative",
+  "captured": "2026-12-10T22:06:24.326Z",
+  "note": "Real 5136 from DC01.lab.local, record 18159. This is the cleanup (Value Deleted) step of certipy shadow clear on bob. The rule should NOT match because OperationType is %%14675 (delete), not %%14674 (add).",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 18159,
+    "OpCorrelationID": "{00000000-0000-0000-0000-000000000012}",
+    "AppCorrelationID": "-",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+    "SubjectUserName": "alice",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x1aa39b",
+    "DSName": "lab.local",
+    "DSType": "%%14676",
+    "ObjectDN": "CN=bob,CN=Users,DC=lab,DC=local",
+    "ObjectGUID": "{00000000-0000-0000-0000-000000000001}",
+    "ObjectClass": "user",
+    "AttributeLDAPDisplayName": "msDS-KeyCredentialLink",
+    "AttributeSyntaxOID": "2.5.5.7",
+    "AttributeValue": "B:806:%%14672:CN=bob,CN=Users,DC=lab,DC=local",
+    "OperationType": "%%14675"
+  }
+}

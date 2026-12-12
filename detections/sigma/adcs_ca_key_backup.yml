@@ -1,0 +1,65 @@
+title: AD CS CA private key export
+id: 739f612d-fe37-4139-aeaf-dbb4ae50a41b
+status: experimental
+description: >
+  The CA machine key was opened for export. Reworked per retest R1 item 39:
+  Operation (%%2458) and KeyType (%%2499) do NOT discriminate, because the
+  CertSvc start, a local certutil -backupkey and certipy's remote backup all
+  log the same pair. What separates them is the caller and the process.
+  (a) A 5058 on the CA machine key by a non-machine account:
+  certutil -backupkey run from the CA console, which runs in the caller's
+  token (measured: CA01\Administrator). (b) A 5058 by the CA machine account
+  from a process that is not certsrv: certipy's remote backup, whose
+  temporary service opens the key twice. (c) A 5058 by the machine account
+  from certsrv itself is the CertSvc service start: benign, excluded. (d)
+  A 7045 with 'certutil -backupkey' in the ImagePath is certipy's service
+  install half. Sigma cannot correlate the 5058 ClientProcessId with the
+  certsrv process, so (b), the (c) exclusion and (d) live in the KQL
+  companion, which joins on the certsrv PID and unions the System log for
+  7045. 4876/4877 are kept: they fire only when the backup includes the CA
+  database or logs, and a key-only backup produces none. 5061 carries the
+  same Operation %%2480 with no ClientProcessId, so it is deliberately not
+  selected. Requires CA audit plus Audit Other System Events.
+references:
+  - ../../../research/golden-certificate.md
+  - ../../../research/theft-persistence.md
+  - ../../../results/retest-r1.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5058
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  # (a) The local export: the caller's own token opens the machine key.
+  # Measured 03/12/2026 (retest R1 item 39, record 12076:
+  # CA01\Administrator, ClientProcessId 2808, the certutil of that run).
+  # Item 39's table quotes PID 3764 because that is the certutil whose PID the
+  # later capture printed (record 12206, 12:30:28); record 12076's own
+  # ClientProcessId is 2808.
+  selection_local_export:
+    EventID: 5058
+    # The real event carries the message-table id %%2499 for a machine key,
+    # not the symbolic 'MachineKey' the documentation uses.
+    KeyType:
+      - 'MachineKey'
+      - '%%2499'
+  # (c) The CertSvc start is the benign shape: the machine account opening
+  # its own key from certsrv. Excluded here; a human account never matches
+  # it.
+  filter_machine_account:
+    SubjectUserName|endswith: '$'
+  # Database or log backup: certutil -backup, which always includes the key.
+  selection_backup:
+    EventID:
+      - 4876
+      - 4877
+  condition: selection_backup or (selection_local_export and not filter_machine_account)
+falsepositives:
+  - Scheduled CA backup by the PKI team run interactively from the console
+  - Backup software that reads the CA key file as part of a system image
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1552.004
+  - attack.t1649

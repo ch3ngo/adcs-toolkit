@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "rule": "adcs_kdc_cert_mapping_events",
+  "kind": "negative",
+  "captured": null,
+  "note": "Kernel-Power event 41 in the System log shares the event ID with the KDC SID-mismatch event; the provider filter keeps it out. Marked synthetic: no real Kernel-Power 41 capture is filed in the evidence, the collision was only observed while querying.",
+  "event": {
+    "EventID": 41,
+    "Channel": "System",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Kernel-Power",
+    "Level": "Error"
+  }
+}

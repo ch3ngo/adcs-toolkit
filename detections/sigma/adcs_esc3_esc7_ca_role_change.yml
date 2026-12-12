@@ -1,0 +1,33 @@
+title: AD CS CA permissions, auditing or officer roles changed
+id: 85b57752-1cba-4c70-b581-1edca5b18028
+status: experimental
+description: >
+  A CA security descriptor, the CA audit filter or the certificate manager
+  (officer) settings changed. These are the ESC7 primitives (ManageCA,
+  ManageCertificates) and the ESC3 enrollment agent restriction change. 4885
+  is also the cover-up event: an attacker who controls the CA can turn
+  auditing off before abuse.
+references:
+  - ../../../research/esc7.md
+  - ../../../research/esc3.md
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/secure-delegate-audit-certification-authority
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4882
+      - 4885
+      - 4890
+  condition: selection
+falsepositives:
+  - Planned CA delegation or officer change
+  - CA audit policy tuning during onboarding of this detection pack
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.defense-impairment
+  - attack.t1649

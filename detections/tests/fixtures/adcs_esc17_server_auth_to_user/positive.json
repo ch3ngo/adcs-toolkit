@@ -1,0 +1,17 @@
+{
+    "synthetic":  false,
+    "rule":  "adcs_esc17_server_auth_to_user",
+    "kind":  "positive",
+    "captured":  "2026-12-03T02:33:44.3114026Z",
+    "note":  "Captured on CA01.lab.local from Security, record 13072.",
+    "event":  {
+                  "EventID":  4886,
+                  "Channel":  "Security",
+                  "Computer":  "CA01.lab.local",
+                  "Provider":  "Microsoft-Windows-Security-Auditing",
+                  "RecordId":  13072,
+                  "RequestId":  "57",
+                  "Requester":  "LAB\\alice",
+                  "Attributes":  "CertificateTemplate:ESC17-Web\nSAN:dns=wsus.lab.local"
+              }
+}

@@ -1,0 +1,45 @@
+// Golden certificate correlation seed: PKINIT TGTs whose certificate has no
+// row in the CA issuance inventory. Sigma cannot compare against the CA
+// database, so the comparison lives here.
+//
+// The anti-join is on THUMBPRINT plus ISSUER, not on the serial alone. A
+// `certipy forge -template` reuses the serial and the key of the certificate
+// it clones, so a serial-only reconcile treats the forgery as issued. The DER
+// differs (the SAN is overridden), so the SHA-1 thumbprint differs too, and
+// that is what separates the forgery from the genuine row (retest R1 item
+// 46). The serial join is kept as a second, independent signal: it
+// labels a leaf whose serial the CA never issued at all (a certificate built
+// without -template, or a rogue CA), which is a different story from a
+// cloned serial and worth reporting separately.
+//
+// Inventory: ingest the CA export (certutil -view CSV, or the certlog tool)
+// into a table that carries the serial, the certificate SHA-1 thumbprint and
+// the issuer name, and map the three columns in `issued`. The column names
+// below are the ones this pack assumes.
+let issued = ADCS_CertificateRequests
+| extend SerialKey = toupper(tostring(SerialNumber))
+| extend ThumbprintKey = toupper(replace_string(tostring(Thumbprint), " ", ""))
+| extend IssuerKey = tolower(tostring(IssuerName));
+let issuedThumbprints = issued
+| distinct ThumbprintKey, IssuerKey
+| extend ThumbprintKnown = true;
+let issuedSerials = issued
+| distinct SerialKey
+| extend SerialKnown = true;
+SecurityEvent
+| where EventID == 4768
+| extend Serial = toupper(tostring(AdditionalFields["CertSerialNumber"]))
+| extend Thumbprint = toupper(replace_string(tostring(AdditionalFields["CertThumbprint"]), " ", ""))
+| extend Issuer = tostring(AdditionalFields["CertIssuerName"])
+| where isnotempty(Serial) and isnotempty(Thumbprint)
+| extend IssuerNorm = tolower(Issuer)
+| join kind=leftouter issuedThumbprints on $left.Thumbprint == $right.ThumbprintKey and $left.IssuerNorm == $right.IssuerKey
+| join kind=leftouter issuedSerials on $left.Serial == $right.SerialKey
+| where isnull(ThumbprintKnown) or isnull(SerialKnown)
+| extend Signal = case(
+    isnull(ThumbprintKnown) and isnull(SerialKnown), "serial-and-thumbprint-not-issued",
+    isnull(ThumbprintKnown), "thumbprint-not-issued",
+    "serial-not-issued")
+| project TimeGenerated, Computer, TargetUserName, IpAddress, Serial, Thumbprint,
+          Issuer, Signal
+| order by TimeGenerated desc

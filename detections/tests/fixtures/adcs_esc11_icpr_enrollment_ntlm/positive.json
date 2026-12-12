@@ -1,0 +1,19 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc11_icpr_enrollment_ntlm",
+  "kind": "positive",
+  "captured": "2026-12-02T19:06:00Z",
+  "note": "Real 4887 from CA01.lab.local, request 117: the ESC11 relay to ICPR over RPC issued a DomainController certificate for LAB\\DC01$ after a coerced NTLM authentication. No IIS request exists for this one; the attributes carry CertificateTemplate only. Evidence: evidence/03-attacks/esc11/events/ca01/ca-events-key.xml.",
+  "event": {
+    "EventID": 4887,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RequestId": "117",
+    "Requester": "LAB\\DC01$",
+    "Attributes": "CertificateTemplate:DomainController",
+    "Disposition": "3",
+    "SubjectKeyIdentifier": "ca 72 6f 8a 88 92 26 46 c0 4f 4a 31 6b 04 ab 75 3b 6a 56 25",
+    "Subject": "CN=DC01.lab.local"
+  }
+}

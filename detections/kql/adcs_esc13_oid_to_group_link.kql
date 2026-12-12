@@ -1,0 +1,8 @@
+// ESC13: issuance policy linked to a group, and the certificates that carry it.
+SecurityEvent
+| where EventID == 5136
+| where ObjectClass has "msPKI-Enterprise-Oid"
+| where AttributeLDAPDisplayName == "msDS-OIDToGroupLink"
+| where OperationType == "%%14674"   // value added; the %%14675 delete is cleanup (measured R1 item 38)
+| project TimeGenerated, Computer, SubjectAccount, ObjectDN, AttributeValue, OperationType
+| order by TimeGenerated desc

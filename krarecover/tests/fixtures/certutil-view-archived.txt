@@ -1,0 +1,34 @@
+Row 1:
+  Request ID: 7
+  Requester Name: LAB\alice
+  Certificate Template: UserArchival
+  Serial Number: 61000000001234567890abcdef
+  Key Recovery Agent Hashes: 4e9b1f0c8a7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f
+  Archived Key: 3082010a0282
+  Not Before: 01/12/2026 10:00 AM
+  Not After: 01/12/2027 10:00 AM
+  Request Disposition: 20
+
+Row 2:
+  Request ID: 8
+  Requester Name: LAB\bob
+  Certificate Template: User
+  Serial Number: 6100000000abcdef
+  Key Recovery Agent Hashes:
+  Archived Key:
+  Not Before: 01/12/2026 10:05 AM
+  Not After: 01/12/2027 10:05 AM
+  Request Disposition: 20
+
+Row 3:
+  Request ID: 9
+  Requester Name: LAB\alice
+  Certificate Template: EFSArchival
+  Serial Number: 610000000011112222
+  Key Recovery Agent Hashes: 4e9b1f0c8a7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f
+  Archived Key: 3082010b0282
+  Not Before: 01/12/2026 10:10 AM
+  Not After: 01/12/2027 10:10 AM
+  Request Disposition: 20
+
+CertUtil: -view command completed successfully.

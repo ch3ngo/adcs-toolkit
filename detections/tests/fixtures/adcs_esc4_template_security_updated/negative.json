@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc4_template_security_updated",
+  "kind": "negative",
+  "captured": null,
+  "note": "Template security descriptor replaced, against a content-only template update.",
+  "event": {
+    "EventID": 4899,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "TemplateName": "ESC4-Template",
+    "NewTemplateContent": "msPKI-Certificate-Name-Flag: 0\n"
+  }
+}

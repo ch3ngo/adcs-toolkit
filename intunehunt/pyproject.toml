@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intunehunt"
+version = "0.1.0"
+description = "Intune/NDES certificate configuration audit (AD CS T10, H16)"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+intunehunt = "intunehunt.cli:main"
+
+[tool.setuptools]
+packages = ["intunehunt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

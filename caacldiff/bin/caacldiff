@@ -1,0 +1,9 @@
+#!/bin/sh
+# Shim so the tool runs without an editable install: ./bin/caacldiff --json
+# Set CAACLDIFF_PYTHON to override the interpreter.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHON=${CAACLDIFF_PYTHON:-"$DIR/.venv/bin/python"}
+if [ ! -x "$PYTHON" ]; then
+    PYTHON=python3
+fi
+PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" exec "$PYTHON" -m caacldiff "$@"

@@ -1,0 +1,220 @@
+{
+  "name": "clean",
+  "description": "Two ordinary User/WebServer certificates, SID extension present, SAN matches the requester.",
+  "ca_name": "LAB-CA01-CA",
+  "domain": "lab.local",
+  "generated_by": "scripts/make_fixtures.py",
+  "schema_note": "Same table and column shape as the CertLog ESE database. Column names are resolved at runtime by certlog; a real database may spell them differently.",
+  "tables": {
+    "Request": {
+      "columns": [
+        {
+          "name": "RequestID",
+          "type": "long"
+        },
+        {
+          "name": "RequesterName",
+          "type": "text"
+        },
+        {
+          "name": "Disposition",
+          "type": "long"
+        },
+        {
+          "name": "RequestAttributes",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "binary"
+        },
+        {
+          "name": "NotBefore",
+          "type": "datetime"
+        },
+        {
+          "name": "NotAfter",
+          "type": "datetime"
+        },
+        {
+          "name": "ArchivedKey",
+          "type": "binary"
+        },
+        {
+          "name": "Request_CRL_Partition_Index",
+          "type": "long"
+        },
+        {
+          "name": "DistinguishedName",
+          "type": "text"
+        },
+        {
+          "name": "TemplateName",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "RequestID": 10,
+          "RequesterName": "LAB\\alice",
+          "Disposition": 3,
+          "RequestAttributes": "CertificateTemplate:User\nSAN:upn=alice@lab.local&dns=alice.lab.local\n",
+          "SerialNumber": {
+            "$b64": "BgUEAwL459bFtKOSgXBvAA=="
+          },
+          "NotBefore": {
+            "$filetime": 134379648000000000
+          },
+          "NotAfter": {
+            "$filetime": 134695008000000000
+          },
+          "ArchivedKey": {
+            "$b64": ""
+          },
+          "Request_CRL_Partition_Index": 0,
+          "DistinguishedName": "CN=alice,DC=lab,DC=local",
+          "TemplateName": ""
+        },
+        {
+          "RequestID": 11,
+          "RequesterName": "LAB\\bob",
+          "Disposition": 3,
+          "RequestAttributes": "CertificateTemplate:WebServer\nSAN:dns=bob.lab.local\n",
+          "SerialNumber": {
+            "$b64": "BwYFBAMC+OfWxbSjkoFwAA=="
+          },
+          "NotBefore": {
+            "$filetime": 134379648000000000
+          },
+          "NotAfter": {
+            "$filetime": 134695008000000000
+          },
+          "ArchivedKey": {
+            "$b64": ""
+          },
+          "Request_CRL_Partition_Index": 0,
+          "DistinguishedName": "CN=bob,DC=lab,DC=local",
+          "TemplateName": ""
+        }
+      ]
+    },
+    "Certificate": {
+      "columns": [
+        {
+          "name": "RequestID",
+          "type": "long"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "binary"
+        },
+        {
+          "name": "RawCertificate",
+          "type": "binary"
+        }
+      ],
+      "rows": [
+        {
+          "RequestID": 10,
+          "SerialNumber": {
+            "$b64": "BgUEAwL459bFtKOSgXBvAA=="
+          },
+          "RawCertificate": {
+            "$b64": "MIIFbzCCBFegAwIBAgIPb3CBkqO0xdbn+AIDBAUGMA0GCSqGSIb3DQEBCwUAMDwxDjAMBgNVBAMMBWFsaWNlMRMwEQYKCZImiZPyLGQBGRYDbGFiMRUwEwYKCZImiZPyLGQBGRYFbG9jYWwwHhcNMjYxMTAxMDAwMDAwWhcNMjcxMTAxMDAwMDAwWjA8MQ4wDAYDVQQDDAVhbGljZTETMBEGCgmSJomT8ixkARkWA2xhYjEVMBMGCgmSJomT8ixkARkWBWxvY2FsMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr4CHqS9W2Ssw3m/mycQX9iA5n3D/g88i0c3ozS8RDdHlbo6p8QQZ4JY0duiIbZgxFEsGk6QX8tu/Id4wi0J3WuI7a2Esp2QDXk/H4mwZCjpS+Vyfs+gj/22pJ6NLGkz2xLP1GYnwY/8sfRwwnWhTPodhHEJIANcLrMRPz70a1Scb4SYrOoSREkx2ZKTwzWhljh1RIH1s4erVyymcdVomnNCfj+eXSSHLDbgeawRIEth142Y1TkUG98rEbywfzRhmR5OB5XckIbQcA3vLkrCmipa+geRWFRyvxMrfh8OnurQ8yEX+XBD6EuxTKHEfoaUSNcVxiqAU/wVtIH3CRlOz5wIDAQABo4ICbDCCAmgwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwOwYDVR0RBDQwMqAfBgorBgEEAYI3FAIDoBEMD2FsaWNlQGxhYi5sb2NhbIIPYWxpY2UubGFiLmxvY2FsMCsGCSsGAQQBgjcZAgQeBBwBBQAAAAAABRUAAADHNTpCjmt0hFWhrsZRBAAAMB8GA1UdJQQYMBYGCCsGAQUFBwMCBgorBgEEAYI3FAICMBgGA1UdIAQRMA8wDQYLKwYBBAGCNxUIAQEwgbwGA1UdHwSBtDCBsTCBrqCBq6CBqIaBpWxkYXA6Ly8vQ049TEFCLUNBMDEtQ0EsQ049Q0RQLENOPVB1YmxpYyUyMEtleSUyMFNlcnZpY2VzLENOPVNlcnZpY2VzLENOPUNvbmZpZ3VyYXRpb24sREM9bGFiLERDPWxvY2FsP2NlcnRpZmljYXRlUmV2b2NhdGlvbkxpc3Q/YmFzZT9vYmplY3RDbGFzcz1jUkxEaXN0cmlidXRpb25Qb2ludDCB4wYIKwYBBQUHAQEEgdYwgdMwgagGCCsGAQUFBzAChoGbbGRhcDovLy9DTj1MQUItQ0EwMS1DQSxDTj1BSUEsQ049UHVibGljJTIwS2V5JTIwU2VydmljZXMsQ049U2VydmljZXMsQ049Q29uZmlndXJhdGlvbixEQz1sYWIsREM9bG9jYWw/Y0FDZXJ0aWZpY2F0ZT9iYXNlP29iamVjdENsYXNzPWNlcnRpZmljYXRpb25BdXRob3JpdHkwJgYIKwYBBQUHMAGGGmh0dHA6Ly9jYTAxLmxhYi5sb2NhbC9vY3NwMA0GCSqGSIb3DQEBCwUAA4IBAQBEDlXlFIcemGK0F6HlXUwoB6jZocvJtlsk1vCq92LKWl+WbwOluBjgrLlD4tpw+vJDyHHbbyPe7KAEbJyki0wsZZZ7KnxVaV1cVJQmNQQ7+7UYp7jvWzugo+mH6u/ZtP7OuBDnInxAPdiOXKcOIGMo154mXwat7LxpuwpdF7bAhiS/ElolG2LWvBvJKX6TpUyznAw6mmAUag7m4GDkL+BSLjZShgEUAvF5CeBrlWEjchNO5gDTtNcmm+cVNIxsDa+LfTt7J/lT8xGY5jzEXPhipEkGWS5TQ4kvComPRXTClB7TDrPZNwYR1Q3Zrc6wkCt4xfXhSkk22lC3Gx6L/vLZ"
+          }
+        },
+        {
+          "RequestID": 11,
+          "SerialNumber": {
+            "$b64": "BwYFBAMC+OfWxbSjkoFwAA=="
+          },
+          "RawCertificate": {
+            "$b64": "MIIFSDCCBDCgAwIBAgIPcIGSo7TF1uf4AgMEBQYHMA0GCSqGSIb3DQEBCwUAMDoxDDAKBgNVBAMMA2JvYjETMBEGCgmSJomT8ixkARkWA2xhYjEVMBMGCgmSJomT8ixkARkWBWxvY2FsMB4XDTI2MTEwMTAwMDAwMFoXDTI3MTEwMTAwMDAwMFowOjEMMAoGA1UEAwwDYm9iMRMwEQYKCZImiZPyLGQBGRYDbGFiMRUwEwYKCZImiZPyLGQBGRYFbG9jYWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDCAOG1rtePOgG8N/GgYi0rg8/lG21KrIjPPa7Xn2jGmuo55k3W0kIW90GRkoTKdY5j076hr9YsmBvZQPD7FZZ4FihVECGuVgRf/s+TB6w+kwTIW+UXhuxuvay9/Zuaq10VExlySyimI0hQEkqK1MitnPlVE+PbXjUTSErWg6R9IuP6M6TkiQNlLJdgWEvrCqvFL/tpUEdhRrHI0DTKUYTILc2PnFMJHKO4RNI1S4jmDIqUiSoaDDRU/jbcZHggLfrh5h5qIFXmRHPEOcKe+2Rwmc/MoDXD45dl+RQ1a//DMtxk0FiIzY2XqEMl1z/fmkHaccRpcJhJeu0FWZkmKdftAgMBAAGjggJJMIICRTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDAYBgNVHREEETAPgg1ib2IubGFiLmxvY2FsMCsGCSsGAQQBgjcZAgQeBBwBBQAAAAAABRUAAADHNTpCjmt0hFWhrsZSBAAAMB8GA1UdJQQYMBYGCCsGAQUFBwMBBgorBgEEAYI3FAICMBgGA1UdIAQRMA8wDQYLKwYBBAGCNxUIAQEwgbwGA1UdHwSBtDCBsTCBrqCBq6CBqIaBpWxkYXA6Ly8vQ049TEFCLUNBMDEtQ0EsQ049Q0RQLENOPVB1YmxpYyUyMEtleSUyMFNlcnZpY2VzLENOPVNlcnZpY2VzLENOPUNvbmZpZ3VyYXRpb24sREM9bGFiLERDPWxvY2FsP2NlcnRpZmljYXRlUmV2b2NhdGlvbkxpc3Q/YmFzZT9vYmplY3RDbGFzcz1jUkxEaXN0cmlidXRpb25Qb2ludDCB4wYIKwYBBQUHAQEEgdYwgdMwgagGCCsGAQUFBzAChoGbbGRhcDovLy9DTj1MQUItQ0EwMS1DQSxDTj1BSUEsQ049UHVibGljJTIwS2V5JTIwU2VydmljZXMsQ049U2VydmljZXMsQ049Q29uZmlndXJhdGlvbixEQz1sYWIsREM9bG9jYWw/Y0FDZXJ0aWZpY2F0ZT9iYXNlP29iamVjdENsYXNzPWNlcnRpZmljYXRpb25BdXRob3JpdHkwJgYIKwYBBQUHMAGGGmh0dHA6Ly9jYTAxLmxhYi5sb2NhbC9vY3NwMA0GCSqGSIb3DQEBCwUAA4IBAQA1IRG88tD9e3gb2jQlZ3sSYkn7P0OrAxDUJNU0R2wpJC7N/hhPt1Uc16EjzzPrgBB9lfpZDLDtL2P4ia3kbdTvmDvWhJV/hWNxivZ3sh7dS9YJ4X1iIhC/HOajVs+IFScQbZa47ybowa6B9mrrBtWUXMSqo+BxGv8P314+SmUWkGANRc9xdFjqjnc5LY4XaEO8qjC+yQfNpZ4h+gecadu0qtvew203p8NkVDuxZLy8yVVESrr+5n4N8o8WDMmo7Y8xn/ll7zxeF0HQlsGNItbDI1s0q0PkTqiyNQnqw5ds8Q7mEwP3CVwGIDAXJ+VjnuAJbYz+g1v31wLmgtr2ChT/"
+          }
+        }
+      ]
+    },
+    "RequestAttribute": {
+      "columns": [
+        {
+          "name": "RequestID",
+          "type": "long"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Value",
+          "type": "text"
+        }
+      ],
+      "rows": []
+    },
+    "Extension": {
+      "columns": [
+        {
+          "name": "RequestID",
+          "type": "long"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Value",
+          "type": "binary"
+        }
+      ],
+      "rows": []
+    },
+    "CRL": {
+      "columns": [
+        {
+          "name": "CRLNumber",
+          "type": "long"
+        },
+        {
+          "name": "CRLPartitionIndex",
+          "type": "long"
+        },
+        {
+          "name": "ThisUpdate",
+          "type": "datetime"
+        },
+        {
+          "name": "NextUpdate",
+          "type": "datetime"
+        },
+        {
+          "name": "RawCRL",
+          "type": "binary"
+        }
+      ],
+      "rows": [
+        {
+          "CRLNumber": 7,
+          "CRLPartitionIndex": 0,
+          "ThisUpdate": {
+            "$filetime": 134379648000000000
+          },
+          "NextUpdate": {
+            "$filetime": 134695008000000000
+          },
+          "RawCRL": {
+            "$b64": "MAA="
+          }
+        }
+      ]
+    }
+  },
+  "_expected_report": {
+    "findings": 0,
+    "codes": [],
+    "requests": []
+  },
+  "_thumbprints": {
+    "clean_alice": "DD72DDC411FD51EC436B92D62DFCBD7333559A4E",
+    "clean_bob": "D6CD184CDFCF8B37A5506B75B5EB567D5ECE86F2"
+  }
+}

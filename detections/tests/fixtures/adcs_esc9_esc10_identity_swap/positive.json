@@ -1,0 +1,28 @@
+{
+  "synthetic": false,
+  "rule": "adcs_esc9_esc10_identity_swap",
+  "kind": "positive",
+  "captured": "2026-12-03T01:17:40.1758188+00:00",
+  "note": "Real capture: alice (GenericWrite on bob) sets bob's UPN to 'administrator' (no domain part) before an ESC9 request.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "AttributeValue": "administrator",
+    "SubjectUserName": "alice",
+    "AttributeSyntaxOID": "2.5.5.12",
+    "SubjectLogonId": "0x98278",
+    "ObjectDN": "CN=bob,CN=Users,DC=lab,DC=local",
+    "OperationType": "%%14674",
+    "ObjectClass": "user",
+    "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+    "AttributeLDAPDisplayName": "userPrincipalName",
+    "OpCorrelationID": "{00000000-0000-0000-0000-000000000007}",
+    "SubjectDomainName": "LAB",
+    "DSType": "%%14676",
+    "DSName": "lab.local",
+    "AppCorrelationID": "-",
+    "ObjectGUID": "{00000000-0000-0000-0000-000000000001}"
+  }
+}

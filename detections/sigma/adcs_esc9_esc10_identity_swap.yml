@@ -1,0 +1,47 @@
+title: Identity attribute rewritten for certificate mapping abuse
+id: 67aff712-9b3e-4dd2-be7d-cbca0cdb26c0
+status: experimental
+description: >
+  A UPN was changed to a value with no domain part or to a machine-account
+  pattern, or the Schannel CertificateMappingMethods registry value changed.
+  These are the ESC9 and ESC10 primitives: a certificate keeps its identity
+  while the account it maps to is rewritten, or weak UPN mapping is enabled.
+  Requires Directory Service Changes auditing; the 4657 branch additionally
+  requires a SACL on the Schannel key.
+references:
+  - ../../../research/esc9.md
+  - ../../../research/esc10.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5136
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_upn:
+    EventID: 5136
+    AttributeLDAPDisplayName: 'userPrincipalName'
+    # The value-added half. %%14674 is Value Added and %%14675 is Value
+    # Deleted, measured on DC01 (retest R1 item 38, records 17375/17378);
+    # %%14676 is the DSType value, not an operation type. A UPN replace logs
+    # the delete of the old value plus the add of the new one; the add is
+    # the half that rewrites the identity.
+    OperationType: '%%14674'
+  has_domain:
+    AttributeValue|contains: '@'
+  upn_machine_pattern:
+    AttributeValue|contains: '$@'
+  selection_schannel:
+    EventID: 4657
+    ObjectValueName: 'CertificateMappingMethods'
+    ObjectName|contains: '\Control\SecurityProviders\Schannel\'
+  condition: selection_schannel or (selection_upn and (upn_machine_pattern or not has_domain))
+falsepositives:
+  - Planned UPN changes that include a machine-style value
+  - Schannel hardening that sets CertificateMappingMethods explicitly
+level: high
+tags:
+  - attack.credential-access
+  - attack.defense-impairment
+  - attack.t1649
+  - attack.t1112

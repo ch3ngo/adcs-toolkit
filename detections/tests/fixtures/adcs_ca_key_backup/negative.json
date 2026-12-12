@@ -1,0 +1,25 @@
+{
+  "synthetic": false,
+  "rule": "adcs_ca_key_backup",
+  "kind": "negative",
+  "captured": "2026-12-03T12:30:19Z",
+  "note": "Real capture on CA01.lab.local from Security, record 12202 (retest R1 item 39, evidence 37-5058-pidmap.txt): the CertSvc restart. The machine account (CA01$, SYSTEM 0x3e7) opens the CA key from ClientProcessId 2284, the certsrv process still alive after the event. This is the benign (c) shape the rule excludes, in both the Sigma condition (machine account filter) and the KQL (certsrv PID join). ClientCreationTime and KeyFilePath were not printed by the pidmap capture and are omitted.",
+  "event": {
+    "EventID": 5058,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 12202,
+    "SubjectUserSid": "S-1-5-18",
+    "SubjectUserName": "CA01$",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x3e7",
+    "ClientProcessId": "2284",
+    "ProviderName": "Microsoft Software Key Storage Provider",
+    "AlgorithmName": "UNKNOWN",
+    "KeyName": "LAB-CA01-CA",
+    "KeyType": "%%2499",
+    "Operation": "%%2458",
+    "ReturnCode": "0x0"
+  }
+}

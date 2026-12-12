@@ -1,0 +1,44 @@
+title: AD CS certificate template security-relevant attribute modified
+id: 447718e5-5c58-4730-bd3d-a75ccf4207df
+status: experimental
+description: >
+  A pKICertificateTemplate object was modified (5136) on one of the attributes
+  that ESC4 and its variants abuse: enrolment flags, name flags, RA signature,
+  EKU and application policy lists, or the security descriptor. The template
+  flags attribute is covered by a separate rule. Requires Directory Service
+  Changes auditing on the DC holding the Configuration NC.
+references:
+  - ../../../research/esc4.md
+  - ../../../research/esc1.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5136
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    ObjectClass: 'pKICertificateTemplate'
+    # %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38).
+    # A single-value replace logs the delete plus the add; the add half
+    # carries the new value, so only the add is selected.
+    OperationType: '%%14674'
+  attributes:
+    AttributeLDAPDisplayName:
+      - 'msPKI-Certificate-Name-Flag'
+      - 'msPKI-Enrollment-Flag'
+      - 'msPKI-RA-Signature'
+      - 'msPKI-Certificate-Application-Policy'
+      - 'msPKI-RA-Application-Policies'
+      - 'pKIExtendedKeyUsage'
+      - 'nTSecurityDescriptor'
+  condition: selection and attributes
+falsepositives:
+  - Legitimate template redesign through a change window
+  - PKI migration or template cleanup by the PKI team
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649
+  - attack.t1098

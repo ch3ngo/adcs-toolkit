@@ -1,0 +1,35 @@
+title: AD CS EditFlags changed to add a request-attribute policy
+id: 36ea4f65-25c9-433b-ad23-7370d20e90c6
+status: experimental
+description: >
+  The CA policy EditFlags value was modified (4657 with a SACL on the CertSvc
+  configuration key, or 4891 when changed through the CA API). Setting
+  EDITF_ATTRIBUTESUBJECTALTNAME2 (0x40000) is the classic ESC6 enablement, and
+  other bits in the same mask control request-attribute parsing. 4657 needs
+  Registry auditing plus a SACL on the key: most estates have neither.
+references:
+  - ../../../research/esc6.md
+  - ../../../research/esc16.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4657
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_registry:
+    EventID: 4657
+    ObjectValueName: 'EditFlags'
+    ObjectName|contains: '\Services\CertSvc\Configuration\'
+  selection_ca_api:
+    EventID: 4891
+    Entry|contains: 'EditFlags'
+  condition: selection_registry or selection_ca_api
+falsepositives:
+  - Planned CA hardening or policy change by the PKI team
+  - CA installation scripts that set policy bits at build time
+level: high
+tags:
+  - attack.defense-impairment
+  - attack.t1649
+  - attack.t1112

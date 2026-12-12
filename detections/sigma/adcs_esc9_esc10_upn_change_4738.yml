@@ -1,0 +1,41 @@
+title: AD CS userPrincipalName changed on an account (4738)
+id: 7feea087-45d6-4eca-b179-ddc7eabbb9ad
+status: experimental
+description: >
+  A 4738 account-change event carries a userPrincipalName with no domain part,
+  or a machine-style "$@" value. This is the ESC9/ESC10 identity swap at the
+  account layer: the certificate keeps its identity while the account it maps
+  to is rewritten, so a UPN of "administrator" (ESC9) or "DC01$@lab.local"
+  (ESC10 case 2) makes the target's certificate authenticate as the mapped
+  account. 4738 does not say which attribute changed, so the rule keys on the
+  shape of the UPN field that is present; the KQL excludes events with an empty
+  UPN. Prefer the 5136 companion when Directory Service Changes auditing is on;
+  4738 also fires when only account management auditing is enabled, which makes
+  it the fallback for estates without DS Change auditing.
+references:
+  - ../../../research/esc9.md
+  - ../../../research/esc10.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4738
+author: diego
+date: 2026/12/03
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4738
+  has_domain:
+    UserPrincipalName|contains: '@'
+  machine_pattern:
+    UserPrincipalName|contains: '$@'
+  # "not has_domain" also matches a 4738 that carries no UserPrincipalName at
+  # all; Sigma cannot test for an empty field, so the KQL filters those out with
+  # isnotempty. Expect the Sigma rule alone to be noisier than the KQL.
+  condition: selection and (machine_pattern or not has_domain)
+falsepositives:
+  - Account provisioning that writes a bare sAMAccountName as the UPN
+  - 4738 events with no UserPrincipalName field
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1649

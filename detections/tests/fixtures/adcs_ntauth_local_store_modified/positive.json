@@ -1,0 +1,22 @@
+{
+  "synthetic": false,
+  "rule": "adcs_ntauth_local_store_modified",
+  "kind": "positive",
+  "captured": "2026-12-03T23:21:54.6716841Z",
+  "note": "Captured on DC01.lab.local, Security 4657. The computer account wrote the sub CA thumbprint subkey into the local NTAuth store after the auto-enrollment policy was enabled; the source was an AD write by LAB\\bob. RecordId 15211.",
+  "event": {
+    "EventID": 4657,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 15211,
+    "SubjectUserSid": "S-1-5-18",
+    "SubjectUserName": "DC01$",
+    "SubjectDomainName": "LAB",
+    "ObjectName": "\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\NTAuth\\Certificates\\A72B2E777D4CD2C35ABCF128B81144BA03A5125C",
+    "ObjectValueName": "Blob",
+    "OperationType": "%%1904",
+    "ProcessName": "C:\\Windows\\System32\\taskhostw.exe",
+    "HandleId": "0x174"
+  }
+}

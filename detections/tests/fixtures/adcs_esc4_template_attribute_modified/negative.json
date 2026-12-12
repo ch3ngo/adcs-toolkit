@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "rule": "adcs_esc4_template_attribute_modified",
+  "kind": "negative",
+  "captured": null,
+  "note": "ESC4 name-flag write, against a harmless displayName edit on the same object.",
+  "event": {
+    "EventID": 5136,
+    "Channel": "Security",
+    "Computer": "DC01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "ObjectDN": "CN=ESC4-Template,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "ObjectClass": "pKICertificateTemplate",
+    "AttributeLDAPDisplayName": "displayName",
+    "AttributeValue": "ESC4-Template",
+    "OperationType": "%%14674",
+    "SubjectAccount": "LAB\\administrator",
+    "SubjectUserName": "administrator"
+  }
+}

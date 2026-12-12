@@ -1,0 +1,14 @@
+// Template enrollment flags changed, with ESC1 and Certifried bits decoded.
+// 0x1 CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT, 0x80000 CT_FLAG_NO_SECURITY_EXTENSION.
+SecurityEvent
+| where EventID == 5136
+| where ObjectClass has "pKICertificateTemplate"
+| where AttributeLDAPDisplayName == "msPKI-Enrollment-Flag"
+// %%14674 is Value Added, %%14675 is Value Deleted (retest R1 item 38).
+| where OperationType == "%%14674"
+| extend NewFlags = toint(AttributeValue)
+| extend EnrolleeSuppliesSubject = binary_and(NewFlags, 1) != 0
+| extend NoSecurityExtension = binary_and(NewFlags, 524288) != 0
+| project TimeGenerated, Computer, SubjectAccount, ObjectDN, NewFlags,
+          EnrolleeSuppliesSubject, NoSecurityExtension
+| order by TimeGenerated desc

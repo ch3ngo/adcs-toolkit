@@ -1,0 +1,58 @@
+// CA private key export on a CA host. The discriminator is WHO opened the
+// key and FROM WHICH PROCESS, never Operation/KeyType: every key operation
+// logs Operation %%2458 (5058) / %%2480 (5061) with KeyType %%2499
+// (measured, retest R1 item 39).
+// (a) 5058 on the CA key by a non-machine account: certutil -backupkey from
+//     the CA console, in the caller's token. High.
+// (b) 5058 by the CA machine account from a process that is NOT certsrv:
+//     certipy's remote backup (its temporary service opens the key twice,
+//     two events within a second). High. Sigma cannot express this branch.
+// (c) 5058 by the machine account from certsrv itself: every CertSvc start.
+//     Benign, excluded by the certsrv PID join.
+// (d) 7045 with 'certutil -backupkey' in ImagePath: certipy's service
+//     install half (System log, Event table). High.
+// 4876/4877 are the database/log backup pair (certutil -backup) and are
+// covered by the Sigma rule; 5061 has no ClientProcessId and is dropped.
+let caHosts = dynamic(["CA01", "CA02"]);            // configurable: CA host names
+let caKeys = dynamic(["LAB-CA01-CA"]);              // configurable: CA key container names
+// The certsrv process ids seen on the CA hosts, from 4688 process-creation
+// auditing. Estates without 4688 fall back to timing: the (c) 5058 lands
+// within seconds of the CertSvc start and is the only machine-account open
+// that follows it.
+let certsrvPids = SecurityEvent
+| where EventID == 4688
+| where Computer has_any (caHosts)
+| where NewProcessName endswith "certsrv.exe"
+| extend CertsrvPid = tostring(ProcessId)
+| distinct CertsrvPid;
+let keyOpen = SecurityEvent
+| where EventID == 5058
+| where Computer has_any (caHosts)
+| extend KeyName = tostring(AdditionalFields.KeyName)
+| extend KeyType = tostring(AdditionalFields.KeyType)
+| extend ClientProcessId = tostring(AdditionalFields.ClientProcessId)
+| where KeyName in~ (caKeys)
+| where KeyType in~ ("MachineKey", "%%2499");
+let localExport = keyOpen                                   // (a) high
+| where SubjectUserName !endswith "$"
+| extend Vector = "ca-key-local-export";
+let remoteExport = keyOpen                                   // (b) high
+| where SubjectUserName endswith "$"
+| where ClientProcessId !in (certsrvPids)                    // (c) excluded
+| extend Vector = "ca-key-remote-export";
+let dbBackup = SecurityEvent                                 // 4876/4877
+| where EventID in (4876, 4877)
+| where Computer has_any (caHosts)
+| extend Vector = "ca-db-backup";
+// System log: 7045 ImagePath rendering is collector dependent (classic Event
+// table vs WindowsEvent via AMA); validate in the lab first.
+let certipyService = Event
+| where EventID == 7045
+| where Computer has_any (caHosts)
+| extend ImagePath = tostring(parse_json(EventData).ImagePath)
+| where ImagePath has "certutil" and ImagePath has "backupkey"   // (d) high
+| extend Vector = "ca-key-certipy-service";
+union localExport, remoteExport, dbBackup, certipyService
+| project TimeGenerated, Computer, Vector, EventID, Account,
+          KeyName, KeyType, ClientProcessId
+| order by TimeGenerated desc

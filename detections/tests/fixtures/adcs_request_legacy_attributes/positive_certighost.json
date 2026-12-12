@@ -1,0 +1,17 @@
+{
+  "synthetic": false,
+  "rule": "adcs_request_legacy_attributes",
+  "kind": "positive",
+  "captured": "2026-12-10T22:09:44.953Z",
+  "note": "Real Security 4886 from CA01.lab.local, record 11613. Certighost request 35 by GHOSTUATSCGKS$ targeting DC01.lab.local with cdc pointing to the rogue listener.",
+  "event": {
+    "EventID": 4886,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 11613,
+    "RequestId": "35",
+    "Requester": "LAB\\GHOSTUATSCGKS$",
+    "Attributes": "CertificateTemplate:Machine\nSAN:dns=DC01.lab.local\ncdc:10.0.0.50\nrmd:DC01.lab.local"
+  }
+}

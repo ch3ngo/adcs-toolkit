@@ -1,0 +1,28 @@
+title: AD CS certificate template security descriptor updated by the CA
+id: c0b1fab2-94ff-41d8-85d8-121129392671
+status: experimental
+description: >
+  The CA reported that a template security descriptor changed (4900). This is
+  the CA-side view of an ESC4 DACL rewrite and is useful when 5136 is not
+  collected. 4900 is not real time: it is produced when the CA reloads the
+  template and is lost if Certificate Services restarts first.
+references:
+  - ../../../research/esc4.md
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4900
+author: diego
+date: 2026/11/30
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4900
+  condition: selection
+falsepositives:
+  - Planned template permission changes by the PKI team
+  - Template duplication that copies and adjusts a security descriptor
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1649
+  - attack.t1098

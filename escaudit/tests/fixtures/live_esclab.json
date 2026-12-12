@@ -1,0 +1,794 @@
+{
+ "_fixture": {
+  "description": "Trimmed real lab.local collection from the H1 detection run (03/12/2026).",
+  "source": "evidence/04-hypotheses/h1/detection/escaudit-esc.json",
+  "trimmed": "templates kept: ESC1-SAN, ESC4-Writable, H6-RenewalFlags, ESC3-Target, CA, SubCA, CrossCA, User, WebServer, NDES-Device; CA certificate blob and all other objects removed",
+  "reconstructed": "Object ACEs (AceType 5) that the live collector dropped are restored for the four templates that the lab ACL dumps prove hold an Enroll grant; see the comments in the generator and items 1-2 of the live-run notes in README.md",
+  "acl_evidence": [
+   "evidence/03-attacks/esc1/config.txt (alice rights=0x100 objectType=Enroll)",
+   "evidence/03-attacks/esc4/events/esc4-security.json (OA;;CR;0e10c968-78fb-11d2-90d4-00c04f79dc55;;DU)",
+   "evidence/02-config/2A-ldap-attributes.txt (ESC3-Target, H6-RenewalFlags)"
+  ]
+ },
+ "schema_version": "1.0",
+ "tool": "escaudit",
+ "tool_version": "0.1.0",
+ "kind": "collection",
+ "collected_at": "2026-12-03T07:28:34Z",
+ "domain": "lab.local",
+ "forest": "lab.local",
+ "collection": {
+  "ldap": {
+   "status": "ok",
+   "dc": "10.0.0.10",
+   "errors": [],
+   "configuration_naming_context": "CN=Configuration,DC=lab,DC=local",
+   "default_naming_context": "DC=lab,DC=local",
+   "counts": {
+    "templates": 49,
+    "cas": 1,
+    "containers": 91,
+    "oid_objects": 29,
+    "kra_objects": 2
+   }
+  }
+ },
+ "low_priv_principals": [
+  "alice@lab.local"
+ ],
+ "low_priv_inferred": true,
+ "configuration_nc": "CN=Configuration,DC=lab,DC=local",
+ "templates": [
+  {
+   "name": "ESC1-SAN",
+   "dn": "CN=ESC1-SAN,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "ESC1-SAN",
+   "revision": 200,
+   "schema_version": 1,
+   "flags": 66113,
+   "enrollment_flags": 0,
+   "name_flags": 1,
+   "private_key_flags": 0,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "application_policies": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "0080720e5dc2fdff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+     "trustee": "alice",
+     "mask": 256,
+     "object_type": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+     "inherited_object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+     "trustee": "alice",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-18",
+     "trustee": "SYSTEM",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "ESC4-Writable",
+   "dn": "CN=ESC4-Writable,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "ESC4-Writable",
+   "revision": 200,
+   "schema_version": 2,
+   "flags": 66234,
+   "enrollment_flags": 0,
+   "name_flags": -1509949440,
+   "private_key_flags": 16,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "application_policies": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "004039872ee1feff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+     "trustee": "Domain Users",
+     "mask": 256,
+     "object_type": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+     "inherited_object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+     "trustee": "Domain Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+     "trustee": "alice",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-18",
+     "trustee": "SYSTEM",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "H6-RenewalFlags",
+   "dn": "CN=H6-RenewalFlags,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "H6-RenewalFlags",
+   "revision": 200,
+   "schema_version": 2,
+   "flags": 66106,
+   "enrollment_flags": 65600,
+   "name_flags": 1,
+   "private_key_flags": 16,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "application_policies": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "004039872ee1feff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+     "trustee": "alice",
+     "mask": 256,
+     "object_type": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+     "inherited_object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+     "trustee": "alice",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-18",
+     "trustee": "SYSTEM",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "ESC3-Target",
+   "dn": "CN=ESC3-Target,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "ESC3-Target",
+   "revision": 200,
+   "schema_version": 2,
+   "flags": 66106,
+   "enrollment_flags": 0,
+   "name_flags": -1509949440,
+   "private_key_flags": 16,
+   "ra_signature": 1,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "application_policies": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "ra_application_policies": [
+    "1.3.6.1.4.1.311.20.2.1"
+   ],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "004039872ee1feff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+     "trustee": "Domain Users",
+     "mask": 256,
+     "object_type": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+     "inherited_object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+     "trustee": "Domain Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-18",
+     "trustee": "SYSTEM",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "CA",
+   "dn": "CN=CA,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "Root Certification Authority",
+   "revision": 5,
+   "schema_version": 1,
+   "flags": 65745,
+   "enrollment_flags": 0,
+   "name_flags": 1,
+   "private_key_flags": 16,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [],
+   "application_policies": [],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15",
+    "2.5.29.19"
+   ],
+   "validity_period": "00401ea4e865faff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "SubCA",
+   "dn": "CN=SubCA,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "Subordinate Certification Authority",
+   "revision": 5,
+   "schema_version": 1,
+   "flags": 66257,
+   "enrollment_flags": 0,
+   "name_flags": 1,
+   "private_key_flags": 16,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [],
+   "application_policies": [],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15",
+    "2.5.29.19"
+   ],
+   "validity_period": "00401ea4e865faff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "CrossCA",
+   "dn": "CN=CrossCA,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "Cross Certification Authority",
+   "revision": 105,
+   "schema_version": 2,
+   "flags": 67600,
+   "enrollment_flags": 8,
+   "name_flags": 1,
+   "private_key_flags": 16,
+   "ra_signature": 1,
+   "minimal_key_size": 2048,
+   "eku": [],
+   "application_policies": [],
+   "ra_application_policies": [
+    "1.3.6.1.4.1.311.10.3.10"
+   ],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15",
+    "2.5.29.19"
+   ],
+   "validity_period": "00401ea4e865faff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "User",
+   "dn": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "User",
+   "revision": 3,
+   "schema_version": 1,
+   "flags": 66106,
+   "enrollment_flags": 41,
+   "name_flags": -1509949440,
+   "private_key_flags": 16,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.4.1.311.10.3.4",
+    "1.3.6.1.5.5.7.3.4",
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "application_policies": [],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "004039872ee1feff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "WebServer",
+   "dn": "CN=WebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "Web Server",
+   "revision": 4,
+   "schema_version": 1,
+   "flags": 66113,
+   "enrollment_flags": 0,
+   "name_flags": 1,
+   "private_key_flags": 0,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.5.5.7.3.1"
+   ],
+   "application_policies": [],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "0080720e5dc2fdff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    }
+   ]
+  },
+  {
+   "name": "NDES-Device",
+   "dn": "CN=NDES-Device,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "display_name": "NDES-Device",
+   "revision": 200,
+   "schema_version": 2,
+   "flags": 66106,
+   "enrollment_flags": 0,
+   "name_flags": 1,
+   "private_key_flags": 16,
+   "ra_signature": 0,
+   "minimal_key_size": 2048,
+   "eku": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "application_policies": [
+    "1.3.6.1.5.5.7.3.2"
+   ],
+   "ra_application_policies": [],
+   "certificate_policy": [],
+   "critical_extensions": [
+    "2.5.29.15"
+   ],
+   "validity_period": "004039872ee1feff",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-18",
+     "trustee": "SYSTEM",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  }
+ ],
+ "cas": [
+  {
+   "name": "LAB-CA01-CA",
+   "dn": null,
+   "dns_host_name": "CA01.lab.local",
+   "certificate_templates": [
+    "SubCA",
+    "IPSECIntermediateOffline",
+    "CEPEncryption",
+    "EnrollmentAgentOffline",
+    "ESC-UserArchival",
+    "KeyRecoveryAgent",
+    "NDES-Device",
+    "ESC14-Mail",
+    "ESC14-CNOnly",
+    "H6-RenewalFlags",
+    "H2-NoPersist",
+    "H1-Flags80",
+    "ESC17-Web",
+    "ESC15-V1ESS",
+    "ESC13-IssuancePolicy",
+    "ESC9-NoSecExt",
+    "ESC4-Writable",
+    "ESC3-Target",
+    "ESC3-Agent",
+    "ESC2-AnyPurpose",
+    "ESC1-SAN",
+    "DirectoryEmailReplication",
+    "DomainControllerAuthentication",
+    "KerberosAuthentication",
+    "EFSRecovery",
+    "EFS",
+    "DomainController",
+    "WebServer",
+    "Machine",
+    "User",
+    "Administrator"
+   ],
+   "ca_certificate": {
+    "present": true,
+    "trimmed": true
+   },
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-1106",
+     "trustee": "CA01$",
+     "mask": 983295,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  }
+ ],
+ "enrollment_services": [],
+ "containers": [
+  {
+   "name": "Certificate Templates",
+   "dn": "CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+   "security_descriptor": null,
+   "aces": [
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 917949,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-11",
+     "trustee": "Authenticated Users",
+     "mask": 131220,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-18",
+     "trustee": "SYSTEM",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+     "trustee": "Enterprise Admins",
+     "mask": 983551,
+     "object_type": null
+    },
+    {
+     "type": "allow",
+     "trustee_sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+     "trustee": "Domain Admins",
+     "mask": 983485,
+     "object_type": null
+    }
+   ]
+  }
+ ],
+ "oid_objects": [],
+ "kra_objects": [],
+ "ntauth": [],
+ "dc_config": {}
+}

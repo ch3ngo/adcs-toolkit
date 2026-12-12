@@ -1,0 +1,27 @@
+{
+  "synthetic": false,
+  "rule": "adcs_ca_key_backup",
+  "kind": "positive",
+  "captured": "2026-12-03T12:28:54Z",
+  "note": "Real capture on CA01.lab.local from Security, record 12115 (retest R1 item 39, evidence 34-5058-certipy-backup-events.txt): certipy ca -backup from a remote host. The work runs as the CA machine account (CA01$, SYSTEM 0x3e7) through certipy's temporary service, so ClientProcessId 4560 is not the certsrv process; the export opens the key twice within a second (records 12115 and 12119). Branch (b) of the rule: Sigma cannot see the process mismatch, so this fixture matches the KQL companion, not the Sigma condition.",
+  "event": {
+    "EventID": 5058,
+    "Channel": "Security",
+    "Computer": "CA01.lab.local",
+    "Provider": "Microsoft-Windows-Security-Auditing",
+    "RecordId": 12115,
+    "SubjectUserSid": "S-1-5-18",
+    "SubjectUserName": "CA01$",
+    "SubjectDomainName": "LAB",
+    "SubjectLogonId": "0x3e7",
+    "ClientProcessId": "4560",
+    "ClientCreationTime": "2026-12-03T12:28:54.7282966Z",
+    "ProviderName": "Microsoft Software Key Storage Provider",
+    "AlgorithmName": "UNKNOWN",
+    "KeyName": "LAB-CA01-CA",
+    "KeyType": "%%2499",
+    "KeyFilePath": "C:\\ProgramData\\Microsoft\\Crypto\\Keys\\d54294cba3a62f4c0611783ebc274efa_c038ccab-caa2-4909-bb8b-72911526835c",
+    "Operation": "%%2458",
+    "ReturnCode": "0x0"
+  }
+}
