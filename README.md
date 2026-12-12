@@ -1,4 +1,13 @@
-# adcs-toolkit
+<p align="center"><img src="assets/logo.png" alt="adcs-toolkit" width="560"></p>
+
+<p align="center"><b>Companion tooling, lab scripts and detections for the AD CS attack and detection series.</b></p>
+
+- 12 tools for AD CS auditing, BloodHound OpenGraph export, CA database forensics and relay mapping.
+- Sigma and KQL detections, tested against lab fixtures.
+- Scripts that build the deliberately vulnerable lab used in the series. Isolated networks only.
+- Apache 2.0 licensed.
+
+Series: [AD CS attack and detection](https://chengo.dev/blog/adcs-00-overview/)
 
 Companion code for the AD CS attack and detection blog series at
 https://chengo.dev/blog/adcs-00-overview/. Each directory is a standalone tool
